@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0E11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ميزان تداول" />
+  <meta name="description" content="ميزان تداول: تطبيق تداول ذكي متكامل مع شارت لايف، إدارة مخاطرة، باك تيست، تحليل ملفات وصور وفيديو، تدريب عملي بالصوت، ربط أي نموذج AI ومهارات GitHub، وتداول آلي." />
+  <title>ميزان تداول — منصة التداول الذكي وإدارة المخاطرة</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar" id="top-bar">
+      <div class="brand">
+        <img src="./icons/icon-96.png" alt="شعار ميزان تداول" class="brand-icon" />
+        <div class="brand-text">
+          <h1 class="brand-title">ميزان تداول</h1>
+          <div class="feed-status" id="feed-status">
+            <span class="status-dot" id="feed-dot"></span>
+            <span id="feed-label">جاري الاتصال...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <select id="symbol-select" class="symbol-picker" aria-label="اختر الزوج">
+          <option value="BTCUSDT">BTC/USDT</option>
+          <option value="ETHUSDT">ETH/USDT</option>
+          <option value="SOLUSDT">SOL/USDT</option>
+          <option value="BNBUSDT">BNB/USDT</option>
+          <option value="XRPUSDT">XRP/USDT</option>
+          <option value="PAXGUSDT">GOLD (PAXG)</option>
+          <option value="EURUSDT">EUR/USDT</option>
+        </select>
+        <button id="install-btn" class="icon-btn hidden" title="تثبيت التطبيق على الهاتف" aria-label="تثبيت التطبيق">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="main-content">
+
+      <!-- TAB 1: LIVE CHART -->
+      <section class="tab-view active" id="view-chart" aria-label="الشارت اللايف">
+        <div class="ticker-strip">
+          <div class="ticker-price-block">
+            <span class="live-price num" id="live-price">--.--</span>
+            <span class="price-change num" id="live-change">0.00%</span>
+          </div>
+          <div class="ticker-stats">
+            <div class="mini-stat"><span class="label">أعلى 24س</span><span class="val num" id="stat-high">--</span></div>
+            <div class="mini-stat"><span class="label">أدنى 24س</span><span class="val num" id="stat-low">--</span></div>
+            <div class="mini-stat"><span class="label">RSI(14)</span><span class="val num" id="stat-rsi">--</span></div>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="timeframe-group" id="timeframe-group" role="group" aria-label="الفريم الزمني">
+            <button class="tf-btn" data-tf="1m">1د</button>
+            <button class="tf-btn" data-tf="5m">5د</button>
+            <button class="tf-btn active" data-tf="15m">15د</button>
+            <button class="tf-btn" data-tf="1h">1س</button>
+            <button class="tf-btn" data-tf="4h">4س</button>
+            <button class="tf-btn" data-tf="1d">يومي</button>
+          </div>
+          <div class="chart-util-group">
+            <button class="util-btn" id="btn-chart-zoom-in" title="تكبير">+</button>
+            <button class="util-btn" id="btn-chart-zoom-out" title="تصغير">−</button>
+            <button class="util-btn" id="btn-chart-reset" title="إعادة ضبط">↺</button>
+          </div>
+        </div>
+
+        <div class="chip-scroll" id="indicator-chips">
+          <button class="chip active" data-ind="ema">EMA 20/50</button>
+          <button class="chip" data-ind="bb">بولينجر BB</button>
+          <button class="chip active" data-ind="sr">دعم ومقاومة</button>
+          <button class="chip active" data-ind="rsi">RSI</button>
+          <button class="chip" data-ind="markers">إشارات الصفقات</button>
+          <button class="chip" data-ind="riskOverlay">خطوط الدخول/الوقف</button>
+        </div>
+
+        <!-- Candlestick Canvas Card -->
+        <div class="chart-card">
+          <div class="ohlc-readout num" id="ohlc-readout">
+            <span>O: --</span><span>H: --</span><span>L: --</span><span>C: --</span><span>V: --</span>
+          </div>
+          <div class="canvas-wrap" id="chart-wrap">
+            <canvas id="trading-chart"></canvas>
+          </div>
+
+          <!-- Floating Live Voice Coach Overlay (hidden unless lesson active) -->
+          <div class="coach-overlay hidden" id="coach-overlay">
+            <div class="coach-header">
+              <div class="coach-title-wrap">
+                <span class="coach-badge">تدريب عملي</span>
+                <strong id="coach-lesson-title">عنوان الدرس</strong>
+              </div>
+              <button class="coach-close" id="coach-close" aria-label="إغلاق الدرس">✕</button>
+            </div>
+            <p class="coach-subtitle" id="coach-subtitle">اضغط تشغيل لبدء الشرح بالصوت والحركة على الشارت.</p>
+            <div class="coach-progress">
+              <div class="coach-progress-fill" id="coach-progress-fill"></div>
+            </div>
+            <div class="coach-controls">
+              <button class="coach-btn" id="coach-prev">السابق</button>
+              <button class="coach-btn primary" id="coach-play">▶ تشغيل بالصوت</button>
+              <button class="coach-btn" id="coach-next">التالي</button>
+              <select id="coach-speed" class="coach-speed" aria-label="سرعة الصوت">
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.2">1.2x</option>
+              </select>
+              <span class="coach-step-counter num" id="coach-step-counter">1/4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Signal & Safe Entry Summary -->
+        <div class="card signal-card" id="signal-summary-card">
+          <div class="card-head">
+            <h2>الملخص الفني ونقاط الدخول الآمنة</h2>
+            <span class="verdict-pill neutral" id="signal-bias">محايد</span>
+          </div>
+          <div class="signal-grid">
+            <div class="signal-item">
+              <span class="label">دخول آمن مقترح</span>
+              <strong class="num" id="sig-entry">--</strong>
+            </div>
+            <div class="signal-item">
+              <span class="label">وقف خسارة (SL)</span>
+              <strong class="num neg" id="sig-sl">--</strong>
+            </div>
+            <div class="signal-item">
+              <span class="label">هدف أول (TP1)</span>
+              <strong class="num pos" id="sig-tp">--</strong>
+            </div>
+            <div class="signal-item">
+              <span class="label">نسبة العائد/المخاطرة</span>
+              <strong class="num gold" id="sig-rr">--</strong>
+            </div>
+          </div>
+          <p class="signal-note" id="sig-note">جاري تحليل الشموع والاتجاه والدعوم والمقاومات...</p>
+          <div class="btn-row">
+            <button class="btn primary" id="btn-send-to-risk">احسب المخاطرة والسيناريو</button>
+            <button class="btn secondary" id="btn-quick-coach">تدريب صوتي على الشارت</button>
+          </div>
+        </div>
+
+        <!-- Quick Bot & Balance Status -->
+        <div class="card compact-status">
+          <div class="status-pair">
+            <span class="label">الرصيد التجريبي</span>
+            <strong class="num" id="home-paper-balance">$10,000.00</strong>
+          </div>
+          <div class="status-pair">
+            <span class="label">الصفقات المفتوحة</span>
+            <strong class="num" id="home-open-count">0</strong>
+          </div>
+          <div class="status-pair">
+            <span class="label">التداول الآلي</span>
+            <strong id="home-bot-state" class="muted">متوقف</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RISK & PRE-TRADE EVALUATOR -->
+      <section class="tab-view" id="view-risk" aria-label="المخاطرة قبل الدخول">
+        <div class="section-header">
+          <h2>حاسبة المخاطرة وتقييم الصفقة قبل الدخول</h2>
+          <p class="sub">اعرف أفضل وأسوأ سيناريو، حجم العقد الآمن، وسعر التصفية قبل تنفيذ أي صفقة.</p>
+        </div>
+
+        <div class="card">
+          <div class="dir-toggle" id="risk-dir-toggle">
+            <button class="dir-btn long active" data-dir="long">شراء (Long ↑)</button>
+            <button class="dir-btn short" data-dir="short">بيع (Short ↓)</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>رأس المال ($)</span>
+              <input type="number" id="risk-balance" value="10000" min="1" step="any" class="num" />
+            </label>
+            <label class="field">
+              <span>نسبة المخاطرة (%)</span>
+              <input type="number" id="risk-percent" value="1.5" min="0.1" max="50" step="0.1" class="num" />
+            </label>
+            <label class="field">
+              <span>الرافعة المالية (x)</span>
+              <input type="number" id="risk-leverage" value="5" min="1" max="125" step="1" class="num" />
+            </label>
+            <label class="field">
+              <span>العمولة + الانزلاق (%)</span>
+              <input type="number" id="risk-fee" value="0.08" min="0" max="5" step="0.01" class="num" />
+            </label>
+            <label class="field field-with-btn">
+              <span>سعر الدخول</span>
+              <div class="input-action">
+                <input type="number" id="risk-entry" step="any" class="num" placeholder="السعر الحالي" />
+                <button type="button" class="mini-action-btn" id="risk-fill-live">مباشر</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>وقف الخسارة (SL)</span>
+              <input type="number" id="risk-sl" step="any" class="num" />
+            </label>
+            <label class="field">
+              <span>الهدف الأول (TP1)</span>
+              <input type="number" id="risk-tp1" step="any" class="num" />
+            </label>
+            <label class="field">
+              <span>الهدف الثاني (TP2)</span>
+              <input type="number" id="risk-tp2" step="any" class="num" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button class="btn secondary" id="btn-risk-auto-fill">اقترح نقاط آمنة تلقائياً (ATR)</button>
+            <button class="btn primary" id="btn-risk-calc">تحديث التقييم</button>
+          </div>
+        </div>
+
+        <!-- Verdict & Metrics -->
+        <div class="card verdict-card" id="risk-verdict-card">
+          <div class="card-head">
+            <h3>نتيجة الفحص الفوري</h3>
+            <span class="verdict-pill good" id="risk-verdict-badge">صفقة آمنة</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-box"><span class="label">حجم المركز ($)</span><strong class="num" id="res-pos-size">--</strong></div>
+            <div class="metric-box"><span class="label">الكمية</span><strong class="num" id="res-qty">--</strong></div>
+            <div class="metric-box"><span class="label">الهامش المطلوب</span><strong class="num" id="res-margin">--</strong></div>
+            <div class="metric-box"><span class="label">العائد/المخاطرة</span><strong class="num gold" id="res-rr">--</strong></div>
+            <div class="metric-box"><span class="label">سعر التصفية التقديري</span><strong class="num neg" id="res-liq">--</strong></div>
+            <div class="metric-box"><span class="label">نسبة النجاح المطلوبة للتعادل</span><strong class="num" id="res-breakeven">--</strong></div>
+          </div>
+
+          <div class="scenarios-stack">
+            <div class="scenario best">
+              <div class="sc-head">
+                <strong>أفضل سيناريو (TP2)</strong>
+                <span class="num pos" id="sc-best-val">+$0.00</span>
+              </div>
+              <p id="sc-best-desc">تحقق كامل للزخم ووصول السعر للهدف الثاني مع خصم العمولات.</p>
+            </div>
+            <div class="scenario base">
+              <div class="sc-head">
+                <strong>السيناريو المرجّح (TP1)</strong>
+                <span class="num gold" id="sc-base-val">+$0.00</span>
+              </div>
+              <p id="sc-base-desc">وصول للهدف الأول — يُنصح بحجز نصف الربح ونقل الوقف لنقطة الدخول.</p>
+            </div>
+            <div class="scenario worst">
+              <div class="sc-head">
+                <strong>أسوأ سيناريو (SL / انزلاق)</strong>
+                <span class="num neg" id="sc-worst-val">-$0.00</span>
+              </div>
+              <p id="sc-worst-desc">ضرب وقف الخسارة مع هامش انزلاق سعري وعمولات الدخول والخروج.</p>
+            </div>
+          </div>
+
+          <div class="risk-warnings" id="risk-warnings"></div>
+
+          <div class="btn-row">
+            <button class="btn secondary" id="btn-show-on-chart">اعرض على الشارت</button>
+            <button class="btn primary" id="btn-exec-paper">نفّذ صفقة تجريبية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STRATEGIES & BACKTEST -->
+      <section class="tab-view" id="view-strategies" aria-label="الاستراتيجيات والباك تيست">
+        <div class="sub-tabs" data-group="strat">
+          <button class="sub-tab active" data-sub="strat-lib">الاستراتيجيات</button>
+          <button class="sub-tab" data-sub="strat-backtest">باك تيست</button>
+          <button class="sub-tab" data-sub="strat-builder">بناء استراتيجية</button>
+        </div>
+
+        <div class="sub-panel active" id="strat-lib">
+          <div class="section-header compact">
+            <h2>مكتبة الاستراتيجيات وطرق التداول</h2>
+            <p class="sub">تحكم كامل في كل استراتيجية: تفعيل، تعديل، اختبار تاريخي، أو تشغيل آلي.</p>
+          </div>
+          <div id="strategies-list" class="stack-list"></div>
+        </div>
+
+        <div class="sub-panel" id="strat-backtest">
+          <div class="card">
+            <h3>إعدادات الاختبار التاريخي (Backtest)</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>الاستراتيجية</span>
+                <select id="bt-strategy"></select>
+              </label>
+              <label class="field">
+                <span>الزوج</span>
+                <select id="bt-symbol">
+                  <option value="BTCUSDT">BTC/USDT</option>
+                  <option value="ETHUSDT">ETH/USDT</option>
+                  <option value="SOLUSDT">SOL/USDT</option>
+                  <option value="BNBUSDT">BNB/USDT</option>
+                  <option value="XRPUSDT">XRP/USDT</option>
+                  <option value="PAXGUSDT">GOLD (PAXG)</option>
+                  <option value="EURUSDT">EUR/USDT</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>الفريم</span>
+                <select id="bt-tf">
+                  <option value="5m">5 دقائق</option>
+                  <option value="15m" selected>15 دقيقة</option>
+                  <option value="1h">ساعة</option>
+                  <option value="4h">4 ساعات</option>
+                  <option value="1d">يومي</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>رأس المال ($)</span>
+                <input type="number" id="bt-capital" value="10000" min="100" class="num" />
+              </label>
+              <label class="field">
+                <span>المخاطرة/صفقة (%)</span>
+                <input type="number" id="bt-risk" value="1.5" min="0.1" max="20" step="0.1" class="num" />
+              </label>
+              <label class="field">
+                <span>عدد الشموع</span>
+                <select id="bt-limit">
+                  <option value="200">200 شمعة</option>
+                  <option value="400" selected>400 شمعة</option>
+                  <option value="500">500 شمعة</option>
+                </select>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-run-backtest">تشغيل الباك تيست</button>
+              <button class="btn secondary" id="btn-bt-to-chart">عرض الإشارات على الشارت</button>
+            </div>
+          </div>
+
+          <div class="card hidden" id="bt-results-card">
+            <div class="card-head">
+              <h3>نتائج الاختبار ومنحنى الأرباح</h3>
+              <span class="verdict-pill good" id="bt-verdict">--</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-box"><span class="label">صافي الربح/الخسارة</span><strong class="num" id="bt-pnl">--</strong></div>
+              <div class="metric-box"><span class="label">نسبة النجاح</span><strong class="num" id="bt-winrate">--</strong></div>
+              <div class="metric-box"><span class="label">معامل الربحية (PF)</span><strong class="num gold" id="bt-pf">--</strong></div>
+              <div class="metric-box"><span class="label">أقصى تراجع (DD)</span><strong class="num neg" id="bt-dd">--</strong></div>
+              <div class="metric-box"><span class="label">عدد الصفقات</span><strong class="num" id="bt-trades-count">--</strong></div>
+              <div class="metric-box"><span class="label">أفضل / أسوأ صفقة</span><strong class="num" id="bt-best-worst">--</strong></div>
+            </div>
+            <div class="equity-wrap">
+              <canvas id="equity-chart"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>#</th><th>النوع</th><th>الدخول</th><th>الخروج</th><th>السبب</th><th>النتيجة</th></tr>
+                </thead>
+                <tbody id="bt-trades-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-panel" id="strat-builder">
+          <div class="card">
+            <h3>إنشاء استراتيجية مخصصة (تحكم كامل)</h3>
+            <div class="form-grid">
+              <label class="field span-2">
+                <span>اسم الاستراتيجية</span>
+                <input type="text" id="sb-name" placeholder="مثال: استراتيجية سكالبينج الذهب الخاصة" />
+              </label>
+              <label class="field">
+                <span>الطريقة / النوع</span>
+                <select id="sb-engine">
+                  <option value="ema_cross">تقاطع متوسطات EMA</option>
+                  <option value="rsi_reversion">ارتداد RSI من التشبع</option>
+                  <option value="bb_breakout">اختراق بولينجر باند</option>
+                  <option value="macd_trend">زخم MACD + اتجاه</option>
+                  <option value="sr_bounce">دعوم ومقاومات / برايس أكشن</option>
+                  <option value="smc_sweep">سحب السيولة (SMC Sweep)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>الفريم المفضل</span>
+                <select id="sb-tf">
+                  <option value="5m">5 دقائق</option>
+                  <option value="15m" selected>15 دقيقة</option>
+                  <option value="1h">ساعة</option>
+                  <option value="4h">4 ساعات</option>
+                  <option value="1d">يومي</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>مضاعف وقف الخسارة (ATR x)</span>
+                <input type="number" id="sb-sl-atr" value="1.5" step="0.1" min="0.3" max="10" class="num" />
+              </label>
+              <label class="field">
+                <span>نسبة الهدف (R:R)</span>
+                <input type="number" id="sb-rr" value="2.2" step="0.1" min="0.5" max="15" class="num" />
+              </label>
+              <label class="field">
+                <span>البارامتر السريع (Fast/Period)</span>
+                <input type="number" id="sb-fast" value="14" step="1" min="2" max="100" class="num" />
+              </label>
+              <label class="field">
+                <span>البارامتر البطيء (Slow/Threshold)</span>
+                <input type="number" id="sb-slow" value="30" step="1" min="5" max="250" class="num" />
+              </label>
+              <label class="field span-2">
+                <span>قواعد وشروط إضافية (تُرسل للـ AI والتداول الآلي)</span>
+                <textarea id="sb-notes" rows="3" placeholder="مثال: الدخول فقط مع الاتجاه العام على فريم 4 ساعات، وتجنب وقت الأخبار القوية..."></textarea>
+              </label>
+            </div>
+            <button class="btn primary full" id="btn-save-strategy">حفظ وتفعيل الاستراتيجية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AI MULTIMODAL ANALYZER & VOICE ACADEMY -->
+      <section class="tab-view" id="view-ai" aria-label="التحليل والذكاء الاصطناعي والأكاديمية">
+        <div class="sub-tabs" data-group="ai">
+          <button class="sub-tab active" data-sub="ai-files">تحليل ملفات وميديا</button>
+          <button class="sub-tab" data-sub="ai-chat">مساعد AI</button>
+          <button class="sub-tab" data-sub="ai-academy">كورسات بالصوت</button>
+        </div>
+
+        <!-- Multimodal Upload & Instant Analysis -->
+        <div class="sub-panel active" id="ai-files">
+          <div class="card">
+            <h3>تحليل فوري للصور، الفيديوهات، والملفات</h3>
+            <p class="sub">ارفع صورة شارت، فيديو تداول، أو ملف صفقات (CSV / JSON / TXT) وهنحسبلك المكسب والخسارة وأفضل وأسوأ سيناريو فوراً.</p>
+
+            <label class="upload-zone" id="upload-zone" for="media-input">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <strong>اضغط لاختيار صورة / فيديو / ملف</strong>
+              <span>يدعم JPG, PNG, MP4, WEBM, CSV, JSON, TXT — بلا حد لعدد الملفات</span>
+              <input type="file" id="media-input" accept="image/*,video/*,.csv,.json,.txt,.md,.log" hidden />
+            </label>
+
+            <div class="sample-actions">
+              <button class="chip" id="btn-load-sample-csv">تجربة ملف صفقات جاهز (CSV)</button>
+              <button class="chip" id="btn-clear-analysis">مسح</button>
+            </div>
+
+            <div id="media-preview" class="media-preview hidden"></div>
+
+            <label class="field">
+              <span>سؤالك أو تفاصيل الصفقة (اختياري)</span>
+              <input type="text" id="analysis-question" placeholder="مثال: هل أدخل شراء الآن؟ ما أفضل وأسوأ سيناريو؟" />
+            </label>
+
+            <button class="btn primary full" id="btn-run-analysis">تحليل سريع وإظهار النتيجة والسيناريو</button>
+          </div>
+
+          <div class="card hidden" id="analysis-output-card">
+            <div class="card-head">
+              <h3>نتيجة التحليل</h3>
+              <span class="verdict-pill good" id="analysis-badge">جاهز</span>
+            </div>
+            <div id="analysis-stats" class="metrics-grid hidden"></div>
+            <div id="analysis-equity-wrap" class="equity-wrap hidden">
+              <canvas id="analysis-equity-chart"></canvas>
+            </div>
+            <div id="analysis-scenarios" class="scenarios-stack hidden"></div>
+            <div id="analysis-text" class="rich-output"></div>
+          </div>
+        </div>
+
+        <!-- Multi-Model AI Chat -->
+        <div class="sub-panel" id="ai-chat">
+          <div class="chat-meta-bar">
+            <span id="active-model-label" class="model-chip">المحرك المحلي (مجاني وغير محدود)</span>
+            <span id="active-skills-count" class="model-chip gold">0 مهارة GitHub مفعلة</span>
+          </div>
+          <div class="chat-log" id="chat-log"></div>
+          <div class="quick-prompts">
+            <button class="chip" data-prompt="حلل الشارت الحالي وقولي نقاط الدخول الآمنة وأفضل وأسوأ سيناريو.">حلل الشارت الحالي</button>
+            <button class="chip" data-prompt="اقترح خطة إدارة مخاطرة لرأس مال 1000 دولار.">خطة مخاطرة</button>
+            <button class="chip" data-prompt="راجع استراتيجياتي المفعلة وقولي أيهما أنسب للوضع الحالي.">راجع استراتيجياتي</button>
+          </div>
+          <form class="chat-composer" id="chat-form">
+            <input type="text" id="chat-input" placeholder="اسأل عن أي صفقة، استراتيجية، أو مهارة..." autocomplete="off" />
+            <button type="submit" class="btn primary">إرسال</button>
+          </form>
+        </div>
+
+        <!-- Interactive Live Chart Voice Academy -->
+        <div class="sub-panel" id="ai-academy">
+          <div class="section-header compact">
+            <h2>كورسات التدريب العملي على الشارت اللايف</h2>
+            <p class="sub">كل درس بيشتغل مباشر على الشارت الحقيقي بالصوت العربي والرسوم المتحركة والتدريب التفاعلي.</p>
+          </div>
+          <div id="academy-list" class="stack-list"></div>
+          <div class="card hidden" id="quiz-card">
+            <div class="card-head">
+              <h3>اختبار عملي سريع</h3>
+              <span class="verdict-pill neutral" id="quiz-badge">تدرّب</span>
+            </div>
+            <p id="quiz-question" class="quiz-q"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <p id="quiz-feedback" class="signal-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AUTO-TRADING, BROKERS, AI MODELS & GITHUB SKILLS -->
+      <section class="tab-view" id="view-settings" aria-label="التداول الآلي والإعدادات">
+        <div class="sub-tabs" data-group="cfg">
+          <button class="sub-tab active" data-sub="cfg-bot">التداول الآلي</button>
+          <button class="sub-tab" data-sub="cfg-brokers">المنصات</button>
+          <button class="sub-tab" data-sub="cfg-models">نماذج AI</button>
+          <button class="sub-tab" data-sub="cfg-skills">مهارات GitHub</button>
+        </div>
+
+        <!-- Auto-Trade Bot & Paper Account -->
+        <div class="sub-panel active" id="cfg-bot">
+          <div class="card">
+            <div class="card-head">
+              <h3>التداول الآلي (البوت الذكي)</h3>
+              <span class="verdict-pill neutral" id="bot-status-pill">متوقف</span>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>وضع التشغيل</span>
+                <select id="bot-mode">
+                  <option value="paper" selected>تجريبي آمن (Paper Trading)</option>
+                  <option value="bridge">حي عبر جسر المنصة (Bridge API)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>الاستراتيجية</span>
+                <select id="bot-strategy"></select>
+              </label>
+              <label class="field">
+                <span>الزوج</span>
+                <select id="bot-symbol">
+                  <option value="BTCUSDT">BTC/USDT</option>
+                  <option value="ETHUSDT">ETH/USDT</option>
+                  <option value="SOLUSDT">SOL/USDT</option>
+                  <option value="BNBUSDT">BNB/USDT</option>
+                  <option value="PAXGUSDT">GOLD (PAXG)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>المخاطرة/صفقة (%)</span>
+                <input type="number" id="bot-risk" value="1" min="0.1" max="10" step="0.1" class="num" />
+              </label>
+              <label class="field">
+                <span>حد الخسارة اليومي (%)</span>
+                <input type="number" id="bot-max-dd" value="4" min="0.5" max="25" step="0.5" class="num" />
+              </label>
+              <label class="field">
+                <span>أقصى صفقات مفتوحة</span>
+                <input type="number" id="bot-max-open" value="3" min="1" max="10" step="1" class="num" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-bot-toggle">▶ تشغيل التداول الآلي</button>
+              <button class="btn danger" id="btn-kill-switch">إيقاف طوارئ وإغلاق الكل</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>حساب التداول التجريبي والصفقات</h3>
+              <button class="chip" id="btn-reset-paper">إعادة تعيين $10,000</button>
+            </div>
+            <div class="metrics-grid compact-3">
+              <div class="metric-box"><span class="label">الرصيد</span><strong class="num" id="paper-balance">$10,000</strong></div>
+              <div class="metric-box"><span class="label">ربح/خسارة مفتوحة</span><strong class="num" id="paper-upnl">$0.00</strong></div>
+              <div class="metric-box"><span class="label">إجمالي المحقق</span><strong class="num" id="paper-rpnl">$0.00</strong></div>
+            </div>
+            <div id="open-positions-list" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>سجل البوت المباشر</h3>
+            <div id="bot-log" class="log-box"></div>
+          </div>
+        </div>
+
+        <!-- Platform / Exchange Connectors -->
+        <div class="sub-panel" id="cfg-brokers">
+          <div class="card">
+            <h3>ربط منصات التداول</h3>
+            <p class="sub">البيانات تُحفظ محلياً فقط على جهازك. للتنفيذ الحقيقي المباشر، يُنصح بتشغيل ملف الجسر المرفق <code>bridge/server.js</code> للحفاظ على أمان المفاتيح وتخطي قيود CORS.</p>
+            <div class="form-grid">
+              <label class="field">
+                <span>المنصة</span>
+                <select id="broker-platform">
+                  <option value="binance">Binance (Spot/Futures)</option>
+                  <option value="bybit">Bybit</option>
+                  <option value="okx">OKX</option>
+                  <option value="mt5">MetaTrader 5 (Bridge)</option>
+                  <option value="tradingview">TradingView Webhook</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>البيئة</span>
+                <select id="broker-env">
+                  <option value="testnet">Testnet / تجريبي (موصى به)</option>
+                  <option value="live">Live / حساب حقيقي</option>
+                </select>
+              </label>
+              <label class="field span-2">
+                <span>API Key</span>
+                <input type="password" id="broker-key" placeholder="أدخل مفتاح API بدون صلاحية سحب الأموال" autocomplete="off" />
+              </label>
+              <label class="field span-2">
+                <span>API Secret / Webhook Token</span>
+                <input type="password" id="broker-secret" placeholder="أدخل المفتاح السري" autocomplete="off" />
+              </label>
+              <label class="field span-2">
+                <span>رابط جسر التنفيذ (Bridge URL)</span>
+                <input type="url" id="broker-bridge-url" value="http://localhost:3001" placeholder="http://192.168.1.x:3001" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-save-broker">حفظ الاتصال</button>
+              <button class="btn secondary" id="btn-test-broker">اختبار الاتصال</button>
+            </div>
+            <p id="broker-status-msg" class="signal-note"></p>
+          </div>
+        </div>
+
+        <!-- Multi-LLM Model Connector -->
+        <div class="sub-panel" id="cfg-models">
+          <div class="card">
+            <h3>ربط أي نموذج ذكاء اصطناعي</h3>
+            <p class="sub">التطبيق نفسه بلا قيود أو حدود استخدام. استخدم المحرك المحلي، أو <strong>Ollama</strong> مجاناً وبلا حدود، أو اربط مفتاحك الخاص لأي موديل.</p>
+            <div class="form-grid">
+              <label class="field span-2">
+                <span>المزوّد (Provider)</span>
+                <select id="ai-provider">
+                  <option value="local">المحرك المحلي المدمج (مجاني — بلا حدود — بدون مفتاح)</option>
+                  <option value="gemini">Google Gemini (يدعم الصور والفيديو)</option>
+                  <option value="openai">OpenAI (GPT-4o / GPT-4.1 / o3)</option>
+                  <option value="anthropic">Anthropic Claude</option>
+                  <option value="openrouter">OpenRouter (مئات الموديلات)</option>
+                  <option value="groq">Groq (فائق السرعة)</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="ollama">Ollama محلي (مجاني وغير محدود)</option>
+                  <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+                </select>
+              </label>
+              <label class="field span-2">
+                <span>اسم الموديل (Model ID)</span>
+                <input type="text" id="ai-model" placeholder="مثال: gemini-2.5-flash أو gpt-4o-mini أو llama3.1" />
+              </label>
+              <label class="field span-2">
+                <span>API Endpoint URL</span>
+                <input type="url" id="ai-endpoint" placeholder="يُملأ تلقائياً أو أدخل رابطك المخصص" />
+              </label>
+              <label class="field span-2">
+                <span>API Key (اختياري للمحلي/Ollama)</span>
+                <input type="password" id="ai-apikey" placeholder="أدخل مفتاح الـ API" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>درجة الإبداع (Temp)</span>
+                <input type="number" id="ai-temp" value="0.25" min="0" max="1.5" step="0.05" class="num" />
+              </label>
+              <label class="field">
+                <span>أقصى طول رد</span>
+                <input type="number" id="ai-max-tokens" value="1500" min="200" max="8000" step="100" class="num" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-save-ai">حفظ وتفعيل النموذج</button>
+              <button class="btn secondary" id="btn-test-ai">اختبار النموذج</button>
+            </div>
+            <p id="ai-status-msg" class="signal-note"></p>
+          </div>
+        </div>
+
+        <!-- GitHub Skills Installer -->
+        <div class="sub-panel" id="cfg-skills">
+          <div class="card">
+            <h3>تثبيت مهارات من GitHub</h3>
+            <p class="sub">أدخل رابط أي مستودع على GitHub لجلب المهارة (<code>SKILL.md</code> أو <code>README.md</code>) وتثبيتها مباشرة في عقل التطبيق واستخدامها في التحليل والتداول.</p>
+            <div class="input-action">
+              <input type="text" id="gh-repo-input" placeholder="مثال: owner/repo أو رابط https://github.com/..." />
+              <button class="btn primary" id="btn-gh-fetch">جلب وتثبيت</button>
+            </div>
+            <p id="gh-status-msg" class="signal-note"></p>
+            <div class="chip-scroll">
+              <button class="chip" data-preset="smc">مهارة جاهزة: SMC والسيولة</button>
+              <button class="chip" data-preset="risk">مهارة جاهزة: حارس المخاطرة</button>
+              <button class="chip" data-preset="news">مهارة جاهزة: فلتر الأخبار والانضباط</button>
+              <button class="chip" data-preset="scalp">مهارة جاهزة: سكالبينج احترافي</button>
+            </div>
+          </div>
+
+          <div id="installed-skills-list" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (Mobile Thumb-Friendly) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" data-tab="chart">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19h16M7 15v-4M12 15V7M17 15v-6M7 8v3M12 4v3M17 6v3"/></svg>
+        <span>الشارت</span>
+      </button>
+      <button class="nav-item" data-tab="risk">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>المخاطرة</span>
+      </button>
+      <button class="nav-item" data-tab="strategies">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+        <span>الاستراتيجيات</span>
+      </button>
+      <button class="nav-item" data-tab="ai">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3Z"/><path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>
+        <span>التحليل والـAI</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 3.4-.1-.1a1.6 1.6 0 0 0-1.9-.3 1.6 1.6 0 0 0-1 1.5V22h-4v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.9.3l-.1.1-2-3.4.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.4-1H2v-4h.2a1.6 1.6 0 0 0 1.4-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-3.4.1.1a1.6 1.6 0 0 0 1.9.3h0a1.6 1.6 0 0 0 1-1.5V2h4v.2a1.6 1.6 0 0 0 1 1.5h0a1.6 1.6 0 0 0 1.9-.3l.1-.1 2 3.4-.1.1a1.6 1.6 0 0 0-.3 1.8v0a1.6 1.6 0 0 0 1.4 1H22v4h-.2a1.6 1.6 0 0 0-1.4 1Z"/></svg>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
