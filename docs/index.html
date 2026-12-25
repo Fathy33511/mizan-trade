@@ -143,11 +143,11 @@
   </div>
 </div>
 
-<script src="scan.js"></script>
-<script src="app.js"></script>
+<script src="scan.js?v=17"></script>
+<script src="app.js?v=17"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); });
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js?v=17").catch(function(){}); });
 }
 </script>
 </body>
