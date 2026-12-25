@@ -89,8 +89,17 @@
     var px = closes[closes.length - 1];
     return { price: px, alpha: 0, regime: ctx.hurst >= 0.54 ? "TREND" : (ctx.hurst <= 0.46 ? "MEANREV" : "NOISE"),
       atr_pct: px ? a / px * 100 : 0, agree: res.agree, dir: res.dir, votes: res.votes,
-      hurst: ctx.hurst, z: ctx.z, buyr: buyr };
+      hurst: ctx.hurst, z: ctx.z, buyr: buyr, atr: a, vol: ctx.vol,
+      closes: closes };
   }
+
+  var BAR_CACHE = {};
+  window.AEGIS_SCAN = {
+    bars: function () { return BAR_CACHE; },
+    evaluate: evaluate,
+    api: API,
+    atr: atr
+  };
 
   function jget(u) { return fetch(u, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }); }
 
@@ -111,6 +120,7 @@
         jget(API + "/klines?symbol=" + sym + "&interval=15m&limit=150").then(function (raw) {
           if (raw && raw.length > 60) {
             var bars = raw.map(function (k) { return { t: k[0] / 1000 | 0, o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5], tb: +k[9] }; });
+            BAR_CACHE[sym] = bars;
             var e = evaluate(bars);
             if (e.atr_pct >= MINATR) {
               out.push({ sym: sym, price: e.price, alpha: Math.round(e.agree * 10 * (e.dir === "long" ? 1 : -1)),
@@ -126,6 +136,7 @@
         if (!out.length || !window.AEGIS || !window.AEGIS.applyScan) return;
         out.sort(function (a, b) { return (b.agree - a.agree) || (Math.abs(b.chg24) - Math.abs(a.chg24)); });
         window.AEGIS.applyScan(out);
+        if (window.AEGIS_LEDGER) { try { window.AEGIS_LEDGER.step(out); } catch (e) {} }
       }
       next();
     }).catch(function () { window.__scanBusy = false; });
