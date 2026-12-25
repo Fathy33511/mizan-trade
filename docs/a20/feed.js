@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var TIMEOUT = 4000;      // per request, ms
+  var TIMEOUT = 8000;      // per request, ms. Big ticker lists on a slow link need room.
   var MEMO_MS = 45000;     // reuse a ticker list this long; the scan runs every 60s
 
   /* Bars are normalised to {t,o,h,l,c,v,tb}. tb is the taker-buy volume the
