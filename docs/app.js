@@ -105,7 +105,7 @@ function renderExness(st){
       '<div class="exrow"><span class="exk">ACCOUNT</span><span class="exv">'+a.login+'</span></div>'+
       '<div class="exrow"><span class="exk">TYPE</span><span class="exv">'+(a.type||"\u2014")+'</span></div>'+
       '<div class="exrow"><span class="exk">BALANCE</span><span class="exv num">'+(a.balance!=null?("$"+Number(a.balance).toFixed(2)):"\u2014")+'</span></div>'+
-      (a.synced?('<div class="exnote">آخر تحديث '+ago(a.synced)+'</div>'):'');
+      (a.synced?('<div class="exnote">updated '+ago(a.synced)+'</div>'):'');
     return;
   }
   var saved = {};
