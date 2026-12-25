@@ -1,0 +1,518 @@
+/* AEGIS - desk app */
+(function(){
+"use strict";
+var API = "https://data-api.binance.vision/api/v3";
+var state = {st:null, sel:null, tf:"15m", chart:null, series:null,
+             posLines:[], live:{}, sort:"alpha", filter:null, limit:40};
+var $ = function(id){ return document.getElementById(id); };
+
+function fmtP(v){
+  if(v===null||v===undefined||!isFinite(v)) return "\u2014";
+  var a = Math.abs(v);
+  if(a>=1000) return v.toLocaleString("en-US",{maximumFractionDigits:2});
+  if(a>=1) return v.toFixed(3);
+  if(a>=0.01) return v.toFixed(4);
+  if(a>=0.0001) return v.toFixed(6);
+  return v.toPrecision(4);
+}
+function fmtU(v){ return (v>=0?"+":"\u2212")+"$"+Math.abs(v).toFixed(2); }
+function cls(v){ return v>0?"up":(v<0?"dn":"dim"); }
+function ago(iso){
+  var s = Math.max(0,(Date.now()-new Date(iso).getTime())/1000);
+  if(s<90) return Math.round(s)+"s ago";
+  if(s<5400) return Math.round(s/60)+"m ago";
+  if(s<172800) return Math.round(s/3600)+"h ago";
+  return Math.round(s/86400)+"d ago";
+}
+
+function initChart(){
+  var el = $("chart");
+  if(!el || typeof LightweightCharts==="undefined") return;
+  if(state.chart){ try{ state.chart.remove(); }catch(e){} }
+  state.chart = LightweightCharts.createChart(el,{
+    width: el.clientWidth||400, height: el.clientHeight||300,
+    layout:{background:{color:"#0A0E16"}, textColor:"#7A879C",
+            fontFamily:"JetBrains Mono, monospace", fontSize:9},
+    grid:{vertLines:{color:"rgba(24,31,44,.6)"}, horzLines:{color:"rgba(24,31,44,.6)"}},
+    rightPriceScale:{borderColor:"rgba(24,31,44,.9)", scaleMargins:{top:.1,bottom:.1}},
+    timeScale:{borderColor:"rgba(24,31,44,.9)", timeVisible:true, secondsVisible:false},
+    crosshair:{mode:0,
+      vertLine:{color:"#2AD4EE",width:1,style:2,labelBackgroundColor:"#0E131D"},
+      horzLine:{color:"#2AD4EE",width:1,style:2,labelBackgroundColor:"#0E131D"}}
+  });
+  state.series = state.chart.addCandlestickSeries({
+    upColor:"#0FE39B", downColor:"#FF4D6D", borderUpColor:"#0FE39B",
+    borderDownColor:"#FF4D6D", wickUpColor:"#0FE39B", wickDownColor:"#FF4D6D"
+  });
+}
+
+function drawChart(){
+  var sym = state.sel || (state.st && state.st.scan && state.st.scan[0] && state.st.scan[0].sym) || "BTCUSDT";
+  if(!state.chart) initChart();
+  if(!state.chart) return;
+  var iv = state.tf==="1h" ? "1h" : (state.tf==="4h" ? "4h" : "15m");
+  fetch(API+"/klines?symbol="+sym+"&interval="+iv+"&limit=200")
+    .then(function(r){ if(!r.ok) throw new Error("feed"); return r.json(); })
+    .then(function(raw){
+      var cs = raw.map(function(k){
+        return {time:Math.floor(+k[0]/1000), open:+k[1], high:+k[2], low:+k[3], close:+k[4]};
+      });
+      state.series.setData(cs);
+      state.posLines.forEach(function(l){ try{ state.series.removePriceLine(l); }catch(e){} });
+      state.posLines = [];
+      var px = cs[cs.length-1].close;
+      $("csym").textContent = sym.replace("USDT","")+"/USDT";
+      $("cpx").textContent = fmtP(px);
+      $("tvlink").href = "https://www.tradingview.com/chart/?symbol=BINANCE:"+sym;
+      var p = state.st && state.st.positions && state.st.positions.filter(function(x){return x.sym===sym;})[0];
+      if(p){
+        function add(price,color,title,style){
+          state.posLines.push(state.series.createPriceLine({price:price, color:color,
+            lineWidth:2, lineStyle:style||0, axisLabelVisible:true, title:title}));
+        }
+        add(p.entry,"#2AD4EE",p.dir.toUpperCase(),0);
+        add(p.sl,"#FF4D6D","SL",2);
+        add(p.tp,"#0FE39B","TP",2);
+      }
+      state.chart.timeScale().fitContent();
+    })
+    .catch(function(){ $("cpx").textContent = "feed error"; });
+}
+function render(){
+  var st = state.st; if(!st) return;
+  var eq = st.equity_now!=null ? st.equity_now : st.equity;
+  var start = st.start_equity||1000;
+  var pct = ((eq-start)/start)*100;
+  var s = st.stats||{};
+
+  $("eq").textContent = "$"+eq.toFixed(2);
+  $("tbeq").textContent = "$"+eq.toFixed(2);
+  $("pct").textContent = (pct>=0?"+":"")+pct.toFixed(2)+"%";
+  $("pct").className = "pill num "+cls(pct);
+  $("tbpct").textContent = (pct>=0?"+":"")+pct.toFixed(2)+"%";
+  $("tbpct").className = "pill num "+cls(pct);
+  $("stats").textContent = (s.trades||0)+" trades \u00b7 "+(s.wins||0)+"W";
+  $("tbstate").textContent = st.updated ? "LIVE \u00b7 "+ago(st.updated) : "LIVE";
+
+  var curve = st.equity_curve||[];
+  if(curve.length>1){
+    var W = $("spark").clientWidth||240, H = 40;
+    var vals = curve.map(function(p){return p.e;});
+    var mn = Math.min.apply(null,vals), mx = Math.max.apply(null,vals);
+    var rng = (mx-mn)||1;
+    var pts = vals.map(function(v,i){
+      return ((i/(vals.length-1))*W).toFixed(1)+","+
+             (H-((v-mn)/rng)*(H-6)-3).toFixed(1);
+    }).join(" ");
+    var col = pct>=0 ? "#0FE39B" : "#FF4D6D";
+    var fill = pct>=0 ? "rgba(15,227,155,.15)" : "rgba(255,77,109,.15)";
+    $("spark").innerHTML =
+      '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="display:block">'+
+      '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0%" stop-color="'+fill+'"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/>'+
+      '</linearGradient></defs>'+
+      '<polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="url(#sg)"/>'+
+      '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.7" '+
+      'stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+  }
+
+  var ai = null;
+  try{ ai = JSON.parse(localStorage.getItem("aegis_ai")||"null"); }catch(e){}
+  var aiOn = !!(ai && ai.provider && ai.provider!=="local" && ai.key);
+  var plats = [
+    {n:"Binance", s:"market data \u00b7 spot", on:true, v:(st.universe?st.universe.scanned:0)+" pairs"},
+    {n:"Exness demo", s:"475026114 \u00b7 MT5 web", on:true, v:"1,627.47"},
+    {n:"GitHub", s:"engine host \u00b7 cron */5", on:true, v:(st.runs||0)+" runs"},
+    {n:"AI model", s: aiOn ? ai.provider : "built-in", on: aiOn, warn:!aiOn, v: aiOn ? "on" : "local"}
+  ];
+  $("platforms").innerHTML = plats.map(function(p){
+    var dot = p.warn ? "warn" : (p.on ? "on" : "off");
+    return '<div class="plat"><span class="pdot '+dot+'"></span>'+
+      '<div><div class="pname">'+p.n+'</div><div class="psub">'+p.s+'</div></div>'+
+      '<div class="pval '+(p.on?"up":"dim2")+'">'+p.v+'</div></div>';
+  }).join("");
+  $("platmeta").textContent = plats.filter(function(p){return p.on;}).length+" / "+plats.length;
+
+  var pos = st.positions||[];
+  $("posmeta").textContent = pos.length+" / 3";
+  if(!pos.length){
+    $("positions").innerHTML = '<div class="empty">flat \u2014 waiting for a setup</div>';
+  } else {
+    $("positions").innerHTML = pos.map(function(p){
+      var livePx = state.live[p.sym] || p.mark || p.entry;
+      var move = p.dir==="long" ? (livePx-p.entry) : (p.entry-livePx);
+      var pnl = move*p.qty;
+      var r = p.risk ? move/p.risk : 0;
+      var w = Math.min(50, Math.abs(r)*50);
+      return '<div class="pos">'+
+        '<div class="pos-t"><span class="side '+p.dir+'">'+p.dir.toUpperCase()+'</span>'+
+        '<span class="psym">'+p.sym.replace("USDT","")+'</span>'+
+        '<span class="rg">'+p.regime+'</span>'+
+        '<span class="ppnl '+cls(pnl)+'">'+fmtU(pnl)+'</span></div>'+
+        '<div class="lv">'+
+        '<div><span>ENTRY</span><b>'+fmtP(p.entry)+'</b></div>'+
+        '<div><span>NOW</span><b>'+fmtP(livePx)+'</b></div>'+
+        '<div><span>STOP</span><b class="dn">'+fmtP(p.sl)+'</b></div>'+
+        '<div><span>TARGET</span><b class="up">'+fmtP(p.tp)+'</b></div></div>'+
+        '<div class="rbar"><i style="'+(r<0?'right:50%;width:'+w+'%;background:var(--dn)':'left:50%;width:'+w+'%;background:var(--up)')+'"></i></div>'+
+        '</div>';
+    }).join("");
+  }
+
+  var sc = (st.scan||[]).slice();
+  var f = state.filter;
+  if(f){
+    if(f.minAlpha!=null) sc = sc.filter(function(r){return Math.abs(r.alpha)>=f.minAlpha;});
+    if(f.minAtr!=null) sc = sc.filter(function(r){return r.atr_pct>=f.minAtr;});
+    if(f.onlyPositive) sc = sc.filter(function(r){return r.alpha>0;});
+    if(f.regime) sc = sc.filter(function(r){return r.regime===f.regime;});
+  }
+  var S = {
+    alpha: function(a,b){return Math.abs(b.alpha)-Math.abs(a.alpha);},
+    change: function(a,b){return b.chg24-a.chg24;},
+    atr: function(a,b){return b.atr_pct-a.atr_pct;},
+    volume: function(a,b){return (b.qv||0)-(a.qv||0);},
+    name: function(a,b){return a.sym.localeCompare(b.sym);}
+  };
+  sc.sort(S[state.sort]||S.alpha);
+  sc = sc.slice(0, state.limit);
+  $("scanmeta").textContent = (st.universe?st.universe.scanned:sc.length)+" scanned";
+  $("scan").innerHTML = sc.map(function(r){
+    var a = r.alpha, w = Math.min(100, Math.abs(a));
+    var col = a>0 ? "var(--up)" : "var(--dn)";
+    return '<div class="sr'+(state.sel===r.sym?' on':'')+'" data-sym="'+r.sym+'">'+
+      '<div><div class="ssym">'+r.sym.replace("USDT","")+'</div>'+
+      '<div class="ssub">'+r.regime+' \u00b7 '+fmtP(r.price)+'</div></div>'+
+      '<div class="ab"><i style="'+(a>0?'left:0;':'right:0;')+'width:'+w+'%;background:'+col+'"></i>'+
+      '<b style="color:'+col+'">'+(a>0?"+":"")+a.toFixed(1)+'</b></div>'+
+      '<div class="num '+(r.chg24>0?"up":(r.chg24<0?"dn":"dim"))+'" style="text-align:right;font-size:10px">'+
+      (r.chg24>0?"+":"")+r.chg24.toFixed(2)+'%</div>'+
+      '<div class="num dim2" style="text-align:right;font-size:9px">'+r.atr_pct.toFixed(2)+'</div></div>';
+  }).join("") || '<div class="empty">nothing passes the filters</div>';
+
+  var tr = (st.closed||[]).slice().reverse().slice(0,40);
+  $("trmeta").textContent = (s.trades||0)+" \u00b7 "+(s.pnl>=0?"+":"")+"$"+(s.pnl||0).toFixed(2);
+  $("trades").innerHTML = tr.map(function(c){
+    return '<div class="tr"><span class="side '+c.dir+'">'+c.dir.toUpperCase()+'</span>'+
+      '<span><b>'+c.sym.replace("USDT","")+'</b> <span class="rg">'+c.reason+'</span></span>'+
+      '<span class="num '+cls(c.pnl)+'" style="text-align:right;font-weight:700">'+
+      fmtU(c.pnl)+'</span></div>';
+  }).join("") || '<div class="empty">no trades yet</div>';
+}
+
+function tick(){
+  var st = state.st;
+  if(!st || !st.positions || !st.positions.length){ return; }
+  var syms = st.positions.map(function(p){return p.sym;});
+  fetch(API+"/ticker/price?symbols="+encodeURIComponent(JSON.stringify(syms)))
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(arr){
+      if(arr) arr.forEach(function(o){ state.live[o.symbol] = +o.price; });
+      render();
+    }).catch(function(){});
+}
+
+function loadState(){
+  fetch("./state.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(st){
+      if(!st) return;
+      state.st = st;
+      if(!state.sel && st.scan && st.scan.length) state.sel = st.scan[0].sym;
+      render(); drawChart();
+    }).catch(function(){});
+}
+
+window.AEGIS = {
+  findPair: function(q){
+    var st = state.st;
+    var want = String(q||"").toUpperCase().replace("/USDT","");
+    if(st && st.scan){
+      var hit = st.scan.filter(function(r){ return r.sym.replace("USDT","")===want; })[0];
+      if(hit) return hit.sym;
+    }
+    if(want==="XAU"||want==="GOLD") return "PAXGUSDT";
+    return want.indexOf("USDT")>=0 ? want : want+"USDT";
+  },
+  select: function(sym){ state.sel = sym; render(); drawChart(); },
+  setTf: function(v){ state.tf = v;
+    Array.prototype.forEach.call(document.querySelectorAll(".tf"),function(x){
+      if(x.dataset.tf) x.classList.toggle("on", x.dataset.tf===v);
+    });
+    drawChart(); },
+  setSort: function(v){ state.sort = v; render(); },
+  setFilter: function(f){ state.filter = f; render(); },
+  setLimit: function(n){ state.limit = n||40; render(); },
+  tab: function(v){
+    var map = {desk:"col-desk", chart:"col-chart", trades:"col-trades", chat:"col-chat"};
+    var el = document.getElementById(map[v]||"col-desk");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  },
+  refresh: loadState,
+  snapshot: function(){
+    var st = state.st; if(!st) return {};
+    var eq = st.equity_now!=null ? st.equity_now : st.equity;
+    var start = st.start_equity||1000;
+    var s = st.stats||{};
+    return {
+      equity: eq.toFixed(2), pct: +(((eq-start)/start)*100).toFixed(2),
+      openCount: (st.positions||[]).length, trades: s.trades||0, wins: s.wins||0,
+      tf: state.tf, sort: state.sort, sel: state.sel,
+      positions: (st.positions||[]).map(function(p){
+        return {sym:p.sym, dir:p.dir, entry:+p.entry.toFixed(6), sl:+p.sl.toFixed(6),
+                tp:+p.tp.toFixed(6), r:p.r, upnl:p.upnl, regime:p.regime};
+      }),
+      scan: (st.scan||[]).slice(0,30)
+    };
+  },
+  explain: function(sym){
+    var st = state.st; if(!st) return "no data yet.";
+    var key = sym || state.sel;
+    var r = (st.scan||[]).filter(function(x){ return x.sym===key; })[0];
+    if(!r) return "that pair is not in the scan.";
+    var parts = r.parts||{};
+    var names = {kalman:"momentum (Kalman)", zscore:"stretch (Z-Score)",
+                 flow:"real buy flow", efficiency:"move quality (Kaufman)"};
+    var order = Object.keys(parts).sort(function(a,b){
+      return Math.abs(parts[b])-Math.abs(parts[a]);
+    });
+    return r.sym.replace("USDT","")+" \u00b7 alpha "+(r.alpha>0?"+":"")+r.alpha+" \u00b7 "+r.regime+"\n"+
+      order.map(function(k){ return names[k]+": "+(parts[k]>0?"+":"")+parts[k]; }).join("\n")+
+      "\n\na trade opens at \u00b135.";
+  }
+};
+
+document.addEventListener("click", function(e){
+  var row = e.target.closest(".sr");
+  if(row && row.dataset.sym){ state.sel = row.dataset.sym; render(); drawChart(); return; }
+  var tf = e.target.closest(".tf");
+  if(tf && tf.dataset.tf){
+    state.tf = tf.dataset.tf;
+    Array.prototype.forEach.call(document.querySelectorAll(".tf"),function(x){
+      if(x.dataset.tf) x.classList.toggle("on", x===tf);
+    });
+    drawChart();
+  }
+});
+
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(b){
+  b.onclick = function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(x){
+      x.classList.toggle("on", x===b);
+    });
+    var t = b.dataset.tab;
+    var target = (t==="scan") ? "col-chart" : "col-"+t;
+    ["col-desk","col-chart","col-trades","col-chat"].forEach(function(id){
+      var el = document.getElementById(id);
+      el.classList.remove("show");
+      if(id === target) el.classList.add("show");
+    });
+    if(t==="scan"){
+      var sc = document.getElementById("scan");
+      if(sc) setTimeout(function(){ sc.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  };
+});
+
+window.addEventListener("resize", function(){
+  if(state.chart){ state.chart.applyOptions({width: $("chart").clientWidth}); }
+});
+
+initChart();
+loadState();
+setInterval(tick, 60000);
+setInterval(loadState, 60000);
+})();
+
+(function(){
+"use strict";
+var $ = function(id){return document.getElementById(id);};
+var PRESETS = {
+  gemini:{url:"",model:"gemini-2.5-flash"},
+  groq:{url:"https://api.groq.com/openai/v1/chat/completions",model:"openai/gpt-oss-120b"},
+  openrouter:{url:"https://openrouter.ai/api/v1/chat/completions",model:"openai/gpt-4o-mini"},
+  deepseek:{url:"https://api.deepseek.com/v1/chat/completions",model:"deepseek-chat"},
+  openai:{url:"https://api.openai.com/v1/chat/completions",model:"gpt-4o-mini"},
+  local:{url:"",model:""}
+};
+var cfg = {provider:"local", key:"", model:"", url:""};
+try{ var s0 = JSON.parse(localStorage.getItem("aegis_ai")||"null"); if(s0) cfg = Object.assign(cfg,s0); }catch(e){}
+var A = function(){ return window.AEGIS || {}; };
+
+function addM(cls, txt){
+  var d = document.createElement("div");
+  d.className = "m "+cls;
+  d.dir = "auto";
+  d.textContent = txt;
+  $("msgs").appendChild(d);
+  $("msgs").scrollTop = $("msgs").scrollHeight;
+  return d;
+}
+
+function runAction(a){
+  var api = A();
+  if(!a || !a.type) return "";
+  var t = String(a.type).toLowerCase();
+  if(t==="select_pair"||t==="pair"){
+    var q = String(a.pair||a.value||"").toUpperCase().replace("/USDT","").replace("USDT","");
+    var sym = api.findPair? api.findPair(q) : null;
+    if(sym){ api.select(sym); return "pair="+q; }
+    return "";
+  }
+  if(t==="set_tf"||t==="timeframe"){
+    var v = String(a.value||a.tf||"").toLowerCase();
+    if(["15m","1h","4h"].indexOf(v)>=0){ api.setTf(v); return "tf="+v; }
+    return "";
+  }
+  if(t==="sort"){
+    var sv = String(a.value||a.by||"").toLowerCase();
+    if(["alpha","change","atr","volume","name"].indexOf(sv)>=0){ api.setSort(sv); return "sort="+sv; }
+    return "";
+  }
+  if(t==="filter"){
+    api.setFilter({minAlpha:a.minAlpha,minAtr:a.minAtr,maxAtr:a.maxAtr,
+                   onlyPositive:a.onlyPositive,regime:a.regime});
+    return "filter applied";
+  }
+  if(t==="clear_filter"){ api.setFilter(null); return "filters cleared"; }
+  if(t==="limit"){ api.setLimit(Number(a.value)||25); return "limit="+(Number(a.value)||25); }
+  if(t==="tab"){
+    var tv = String(a.value||"").toLowerCase();
+    if(["desk","scan","trades"].indexOf(tv)>=0){ api.tab(tv); return "tab="+tv; }
+    return "";
+  }
+  if(t==="refresh"){ api.refresh(); return "refreshed"; }
+  if(t==="status"){ return JSON.stringify(api.snapshot? api.snapshot():{}); }
+  if(t==="explain"){ return api.explain? api.explain(a.pair?String(a.pair).toUpperCase():null) : ""; }
+  return "";
+}
+
+function localReply(q){
+  var api = A();
+  var st = api.snapshot? api.snapshot(): {};
+  var ql = String(q||"").toLowerCase();
+  function says(arr){ for(var i=0;i<arr.length;i++){ if(ql.indexOf(arr[i])>=0) return true; } return false; }
+
+  if(says(["أقوى","اقوي","فرصة","best","top","أفضل","افضل"])){
+    var sc = (st.scan||[]).slice().sort(function(a,b){return Math.abs(b.alpha)-Math.abs(a.alpha);});
+    var t = sc[0];
+    if(!t) return "مفيش فحص لسه.";
+    api.select(t.sym);
+    return "أقوى إشارة: "+t.sym.replace("USDT","")+" بـ alpha "+(t.alpha>0?"+":"")+t.alpha+
+      " ("+t.regime+"). فتحته على الشارت.";
+  }
+  if(says(["وضعي","حالتي","status","رصيدي","equity"])){
+    return "الرصيد $"+st.equity+" · "+(st.pct>=0?"+":"")+st.pct+"% · "+
+      (st.openCount||0)+" صفقة مفتوحة · "+(st.trades||0)+" مقفولة ("+(st.wins||0)+" كسبوا).";
+  }
+  if(says(["صفقات","positions","المفتوح"])){
+    if(!(st.positions||[]).length) return "مفيش صفقات مفتوحة دلوقتي — المحرك مستني إشارة.";
+    return (st.positions||[]).map(function(p){
+      return p.dir.toUpperCase()+" "+p.sym.replace("USDT","")+" @ "+p.entry;
+    }).join("\n");
+  }
+  if(says(["ليه","لماذا","why","فسر","اشرح"])){
+    return api.explain? api.explain(null) : "";
+  }
+  if(says(["ذهب","gold","xau"])){ api.select("PAXGUSDT"); return "فتحت الذهب."; }
+  if(says(["بتكوين","btc","بيتكوين"])){ api.select("BTCUSDT"); return "فتحت BTC."; }
+  if(says(["سكان","scan","فحص"])){ api.tab("scan"); return "دي قايمة الفحص."; }
+  if(says(["سجل","trades","المقفول"])){ api.tab("trades"); return "دي الصفقات المقفولة."; }
+  return "بفهم أوامر زي: «افتح BTC» · «خلي الفريم ساعة» · «أقوى فرصة» · «إيه وضعي» · «ليه الأرقام كده». "+
+         "وحط مفتاح API من الاعدادات عشان أبقى أذكى.";
+}
+
+function systemPrompt(){
+  var st = A().snapshot? A().snapshot(): {};
+  return "You are AEGIS, the control brain of a trading dashboard. You have FULL CONTROL of the view through JSON actions.\n"+
+  "STATE: "+JSON.stringify({equity:st.equity,pct:st.pct,open:st.positions,top:(st.scan||[]).slice(0,8),tf:st.tf,sort:st.sort})+"\n\n"+
+  "Reply with STRICT JSON only:\n"+
+  '{"reply":"short answer in the user language (Arabic if they wrote Arabic)","actions":[]}\n\n'+
+  "ACTIONS:\n"+
+  '{"type":"select_pair","pair":"BTC"}\n'+
+  '{"type":"set_tf","value":"15m|1h|4h"}\n'+
+  '{"type":"sort","value":"alpha|change|atr|volume|name"}\n'+
+  '{"type":"filter","minAlpha":35,"minAtr":0.15,"onlyPositive":true,"regime":"TREND"}\n'+
+  '{"type":"clear_filter"}\n'+
+  '{"type":"limit","value":25}\n'+
+  '{"type":"tab","value":"desk|scan|trades"}\n'+
+  '{"type":"refresh"}\n'+
+  '{"type":"explain","pair":"BTC"}\n'+
+  '{"type":"status"}\n\n'+
+  "RULES: map the request to the right action and do it. Never invent prices, use STATE. "+
+  "Keep reply to one or two short sentences.";
+}
+
+async function askRemote(q){
+  var p = cfg.provider, sys = systemPrompt(), raw = "";
+  if(p==="gemini"){
+    var model = (cfg.model||PRESETS.gemini.model).trim();
+    var r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+
+      encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(cfg.key),{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({contents:[{role:"user",parts:[{text:sys+"\n\nUser: "+q}]}]})});
+    var d = await r.json();
+    if(d.error) throw new Error((d.error.status||"error")+": "+(d.error.message||"").slice(0,140));
+    var cand = (d.candidates||[])[0]||{};
+    raw = (cand.content&&cand.content.parts&&cand.content.parts[0])? cand.content.parts[0].text : "";
+  } else {
+    var url = cfg.url || PRESETS[p].url;
+    var r2 = await fetch(url,{method:"POST",
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+cfg.key},
+      body:JSON.stringify({model:cfg.model||PRESETS[p].model,
+        messages:[{role:"system",content:sys},{role:"user",content:q}]})});
+    var d2 = await r2.json();
+    if(d2.error) throw new Error((d2.error.code||d2.error.type||"error")+": "+(d2.error.message||"").slice(0,140));
+    var ch = (d2.choices||[])[0]||{};
+    raw = (ch.message&&ch.message.content)||"";
+  }
+  var parsed = JSON.parse(String(raw).replace(/```json|```/g,"").trim());
+  var done = (parsed.actions||[]).map(runAction).filter(Boolean);
+  return (parsed.reply||"Done.") + (done.length? "\n("+done.join(", ")+")" : "");
+}
+
+async function send(q){
+  q = String(q||"").trim();
+  if(!q) return;
+  addM("me", q);
+  $("qs").style.display = "none";
+  var thinking = addM("sys","…");
+  try{
+    if(cfg.provider!=="local" && cfg.key){
+      var out = await askRemote(q);
+      thinking.remove(); addM("ai", out);
+    } else {
+      thinking.remove(); addM("ai", localReply(q));
+    }
+  }catch(err){
+    thinking.remove();
+    addM("ai","مش قادر أوصل للنموذج: "+err.message+"\nهردّ بالمحرك المحلي.");
+    addM("ai", localReply(q));
+  }
+}
+
+$("cform").onsubmit = function(e){ e.preventDefault(); var v=$("cin").value; $("cin").value=""; send(v); };
+$("qs").onclick = function(e){ var b=e.target.closest("button"); if(b) send(b.dataset.q); };
+$("cfgbtn").onclick = function(){ $("cfg").classList.toggle("open"); };
+$("cprov").onchange = function(){
+  var p = $("cprov").value, pre = PRESETS[p]||{};
+  $("cmodel").value = pre.model||"";
+  $("curl").value = pre.url||"";
+};
+$("cprov").value = cfg.provider||"local";
+$("ckey").value = cfg.key||"";
+$("cmodel").value = cfg.model||(PRESETS[cfg.provider||"local"].model||"");
+$("curl").value = cfg.url||(PRESETS[cfg.provider||"local"].url||"");
+$("csave").onclick = function(){
+  cfg = {provider:$("cprov").value, key:$("ckey").value.trim(),
+         model:$("cmodel").value.trim(), url:$("curl").value.trim()};
+  try{ localStorage.setItem("aegis_ai", JSON.stringify(cfg)); }catch(e){}
+  $("cfg").classList.remove("open");
+  addM("sys", (cfg.provider==="local"||!cfg.key) ? "المحرك المحلي شغال." : "اتوصل "+cfg.provider+".");
+};
+addM("ai","أنا AEGIS. أقدر أفتح أي زوج، أغيّر الفريم، أرتّب الفحص، وأوضّح أي رقم على الشاشة.\n"+
+  "اسأل بالعربي عادي، أو حط مفتاح API من الاعدادات عشان أبقى أذكى.");
+})();
+
