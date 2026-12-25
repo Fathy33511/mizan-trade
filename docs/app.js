@@ -261,7 +261,7 @@ window.AEGIS = {
   setLimit: function(n){ state.limit = n||40; render(); },
   tab: function(v){
     if(v==="chat"){ var c=document.getElementById("chatsheet"); if(c) c.classList.add("open"); return; }
-    var d=document.getElementById("details"); if(d) d.scrollIntoView({behavior:"smooth", block:"start"});
+    if(window.AEGIS.showView) window.AEGIS.showView(v);
   },
   refresh: loadState,
   draw: function(d){
@@ -338,9 +338,28 @@ function closeSheet(id){ var el=document.getElementById(id); if(el) el.classList
   function wire(id, fn){ var e=document.getElementById(id); if(e) e.onclick=fn; }
   wire("fab", function(){ openSheet("chatsheet"); });
   wire("chatclose", function(){ closeSheet("chatsheet"); });
-  wire("menubtn", function(){
-    var d=document.getElementById("details");
-    if(d) d.scrollIntoView({behavior:"smooth", block:"start"});
+  function showView(v){
+    Array.prototype.forEach.call(document.querySelectorAll(".view"),function(el){
+      el.classList.toggle("on", el.id === "view-"+v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
+      b.classList.toggle("on", b.dataset.view === v);
+    });
+    state.view = v;
+    if(v === "chart"){
+      setTimeout(function(){
+        if(state.chart){
+          state.chart.applyOptions({width: $("chart").clientWidth, height: $("chart").clientHeight || 380});
+          state.chart.timeScale().fitContent();
+        }
+        drawChart();
+      }, 30);
+    }
+    window.scrollTo({top:0});
+  }
+  window.AEGIS.showView = showView;
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
+    b.onclick = function(){ showView(b.dataset.view); };
   });
   ["chatsheet"].forEach(function(id){
     var el = document.getElementById(id);
