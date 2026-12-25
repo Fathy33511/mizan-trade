@@ -209,3 +209,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
   #col-chat{display:none !important}
   body.chat-open #col-chat{display:flex !important}
 }
+@media (max-width:900px){
+  .deskonly{display:none !important}
+}
