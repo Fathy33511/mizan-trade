@@ -175,3 +175,7 @@ body{padding-bottom:26px}
 .cagree{font-family:var(--mono,monospace);font-size:9px;font-weight:700;color:var(--acc);
   background:rgba(42,212,238,.10);border:1px solid rgba(42,212,238,.22);
   border-radius:5px;padding:1px 4px;letter-spacing:-.2px}
+
+.ldot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:2px}
+.ldot.live{background:var(--up);box-shadow:0 0 6px rgba(15,227,155,.65)}
+.ldot.snap{background:#F5A524;box-shadow:0 0 6px rgba(245,165,36,.55)}
