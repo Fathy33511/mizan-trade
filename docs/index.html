@@ -18,34 +18,33 @@
   <div class="barr">
     <span class="v num" id="tbeq">&mdash;</span>
     <span class="pill num" id="tbpct">&mdash;</span>
-    <button class="icobtn" id="menubtn" aria-label="More">&#8943;</button>
   </div>
 </div>
 
 <main class="main">
-  <section class="card chartcard">
-    <div class="symbar">
-      <span class="sym" id="csym">&mdash;</span>
-      <span class="px num" id="cpx">&mdash;</span>
-      <span class="tfs">
-        <span class="tf on" data-tf="15m">15m</span>
-        <span class="tf" data-tf="1h">1h</span>
-        <span class="tf" data-tf="4h">4h</span>
-        <a class="tva" id="tvlink" href="#" target="_blank" rel="noopener">TV &nearr;</a>
-      </span>
-    </div>
-    <div id="pairs"></div>
-    <div id="chart"></div>
+  <section class="view on" id="view-chart">
+    <section class="card chartcard">
+      <div class="symbar">
+        <span class="sym" id="csym">&mdash;</span>
+        <span class="px num" id="cpx">&mdash;</span>
+        <span class="tfs">
+          <span class="tf on" data-tf="15m">15m</span>
+          <span class="tf" data-tf="1h">1h</span>
+          <span class="tf" data-tf="4h">4h</span>
+          <a class="tva" id="tvlink" href="#" target="_blank" rel="noopener">TV &nearr;</a>
+        </span>
+      </div>
+      <div id="pairs"></div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="card">
+      <div class="chead"><span class="ctitle">OPEN POSITIONS</span><span class="cmeta" id="posmeta">&mdash;</span></div>
+      <div class="cbody" id="positions"><div class="empty">loading&hellip;</div></div>
+    </section>
   </section>
 
-  <section class="card">
-    <div class="chead"><span class="ctitle">OPEN POSITIONS</span><span class="cmeta" id="posmeta">&mdash;</span></div>
-    <div class="cbody" id="positions"><div class="empty">loading&hellip;</div></div>
-  </section>
-
-  <div class="details" id="details">
-    <div class="dhead"><span>MORE</span></div>
-
+  <section class="view" id="view-scan">
     <section class="card">
       <div class="chead"><span class="ctitle">MARKET SCAN</span><span class="cmeta" id="scanmeta">&mdash;</span></div>
       <div class="cbody">
@@ -54,17 +53,23 @@
         <div id="scan"></div>
       </div>
     </section>
+  </section>
 
+  <section class="view" id="view-trades">
     <section class="card">
       <div class="chead"><span class="ctitle">CLOSED TRADES</span><span class="cmeta" id="trmeta">&mdash;</span></div>
       <div class="cbody" id="trades"><div class="empty">no trades yet</div></div>
     </section>
+  </section>
 
+  <section class="view" id="view-platforms">
     <section class="card">
       <div class="chead"><span class="ctitle">PLATFORMS &amp; AI</span><span class="cmeta" id="platmeta">&mdash;</span></div>
       <div class="cbody" id="platforms"></div>
     </section>
+  </section>
 
+  <section class="view" id="view-equity">
     <section class="card">
       <div class="acct">
         <div class="lbl">PAPER EQUITY</div>
@@ -73,8 +78,16 @@
         <div class="spark" id="spark"></div>
       </div>
     </section>
-  </div>
+  </section>
 </main>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-view="chart"><span class="tg">&#9679;</span>CHART</button>
+  <button class="tab" data-view="scan"><span class="tg">&#9650;</span>SCAN</button>
+  <button class="tab" data-view="trades"><span class="tg">&#9632;</span>TRADES</button>
+  <button class="tab" data-view="platforms"><span class="tg">&#9670;</span>PLATFORM</button>
+  <button class="tab" data-view="equity"><span class="tg">&#9633;</span>EQUITY</button>
+</nav>
 
 <button class="fab" id="fab" aria-label="Chat">&#10022;</button>
 
