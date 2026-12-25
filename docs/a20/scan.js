@@ -101,41 +101,68 @@
     atr: atr
   };
 
+  var LAST = {pairs: 0, bars: 0, fail: 0};
+
   function note(msg) {
     if (window.AEGIS && window.AEGIS.scanNote) window.AEGIS.scanNote(msg);
+  }
+
+  /* The pair list comes from the state the app already holds: the engine's own
+     scan ranking. That keeps the minute loop to a couple of dozen candle calls
+     instead of a multi-megabyte ticker download, and it works on any feed that
+     can serve candles. Only a cold start with no state falls back to ranking
+     the whole market by 24h volume. */
+  function universe() {
+    var st = window.__aegisState ? window.__aegisState() : null;
+    var seed = (st && st.scan) ? st.scan.map(function (r) { return r.sym; }).filter(Boolean) : [];
+    if (seed.length >= 6) return Promise.resolve(seed.slice(0, MAXPAIRS));
+    return AEGIS_FEED.tickers().then(function (t) {
+      return t.filter(function (x) {
+        return /USDT$/.test(x.symbol) && STABLE.indexOf(x.symbol.slice(0, -4)) < 0 && x.qv >= MINQV;
+      }).sort(function (a, b) { return b.qv - a.qv; }).slice(0, MAXPAIRS).map(function (x) { return x.symbol; });
+    });
+  }
+
+  /* 24h change straight from the bars, so the row does not need a ticker call */
+  function chg24(bars) {
+    var last = bars[bars.length - 1], want = last.t - 86400, best = bars[0];
+    for (var i = 0; i < bars.length; i++) {
+      if (bars[i].t <= want) best = bars[i]; else break;
+    }
+    return best && best.c > 0 ? ((last.c - best.c) / best.c) * 100 : 0;
   }
 
   function run() {
     if (window.__scanBusy) return;
     if (!window.AEGIS_FEED) return;
     window.__scanBusy = true;
-    AEGIS_FEED.tickers().then(function (tick) {
-      if (!tick || !tick.length) throw new Error("ticker");
-      var list = tick.filter(function (t) {
-        return /USDT$/.test(t.symbol) && STABLE.indexOf(t.symbol.slice(0, -4)) < 0 &&
-          t.qv >= MINQV;
-      }).sort(function (a, b) { return b.qv - a.qv; })
-        .slice(0, MAXPAIRS);
+    universe().then(function (syms) {
+      var list = syms || [];
+      LAST.pairs = list.length; LAST.bars = 0; LAST.fail = 0;
       var out = [], i = 0;
       function next() {
         if (i >= list.length) return done();
-        var t = list[i++], sym = t.symbol;
+        var sym = list[i++];
         AEGIS_FEED.klines(sym, "15m", 150).then(function (bars) {
+          LAST.bars++;
           if (bars && bars.length > 60) {
             BAR_CACHE[sym] = bars;
             var e = evaluate(bars);
             if (e.atr_pct >= MINATR) {
               out.push({ sym: sym, price: e.price, alpha: Math.round(e.agree * 10 * (e.dir === "long" ? 1 : -1)),
-                regime: e.regime, atr_pct: +e.atr_pct.toFixed(3), chg24: +(+t.chg24 || 0).toFixed(2),
-                qv: +t.qv, agree: e.agree, dir: e.dir, votes: e.votes });
+                regime: e.regime, atr_pct: +e.atr_pct.toFixed(3), chg24: +chg24(bars).toFixed(2),
+                qv: 0, agree: e.agree, dir: e.dir, votes: e.votes });
             }
           }
-          setTimeout(next, 40);
-        }).catch(function () { setTimeout(next, 40); });
+          setTimeout(next, 30);
+        }).catch(function () { LAST.fail++; setTimeout(next, 30); });
       }
       function done() {
         window.__scanBusy = false;
-        if (!out.length) { note("no bars from " + (AEGIS_FEED.name() || "feed")); return; }
+        if (!out.length) {
+          note("scan idle \u00b7 " + LAST.pairs + " pairs \u00b7 " + LAST.bars + " ok \u00b7 " + LAST.fail + " failed \u00b7 " + (AEGIS_FEED.name() || "no feed"));
+          return;
+        }
         note(null);
         if (!window.AEGIS || !window.AEGIS.applyScan) return;
         out.sort(function (a, b) { return (b.agree - a.agree) || (Math.abs(b.chg24) - Math.abs(a.chg24)); });
@@ -148,6 +175,8 @@
       note("no feed" + (e && e.message ? " \u00b7 " + e.message : ""));
     });
   }
+
+  window.AEGIS_SCAN_RUN = run;
 
   window.addEventListener("load", function () {
     setTimeout(run, 1200);
