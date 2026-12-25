@@ -2,8 +2,9 @@
 (function(){
 "use strict";
 var API = "https://data-api.binance.vision/api/v3";
+var NARROW = window.innerWidth < 900;
 var state = {st:null, sel:null, tf:"15m", chart:null, series:null,
-             posLines:[], live:{}, sort:"alpha", filter:null, limit:40};
+             posLines:[], live:{}, sort:"alpha", filter:null, limit:(NARROW?12:40), all:false};
 var $ = function(id){ return document.getElementById(id); };
 
 function fmtP(v){
@@ -177,8 +178,12 @@ function render(){
     name: function(a,b){return a.sym.localeCompare(b.sym);}
   };
   sc.sort(S[state.sort]||S.alpha);
-  sc = sc.slice(0, state.limit);
-  $("scanmeta").textContent = (st.universe?st.universe.scanned:sc.length)+" scanned";
+  sc = state.all ? sc : sc.slice(0, state.limit);
+  $("scanmeta").innerHTML = (st.universe?st.universe.scanned:sc.length)+" scanned"+
+    (state.all ? ' \u00b7 <span style="color:var(--acc);cursor:pointer" id="scanall">less</span>'
+               : ' \u00b7 <span style="color:var(--acc);cursor:pointer" id="scanall">all</span>');
+  var sa = document.getElementById("scanall");
+  if(sa) sa.onclick = function(){ state.all = !state.all; render(); };
   $("scan").innerHTML = sc.map(function(r){
     var a = r.alpha, w = Math.min(100, Math.abs(a));
     var col = a>0 ? "var(--up)" : "var(--dn)";
@@ -323,19 +328,12 @@ Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function
       x.classList.toggle("on", x===b);
     });
     var t = b.dataset.tab;
-    if(t=="chat"){ document.body.classList.add("chat-open"); return; }
-    var target = (t==="scan") ? "col-chart" : "col-"+t;
-    ["col-desk","col-chart","col-trades","col-chat"].forEach(function(id){
-      var el = document.getElementById(id);
-      el.classList.remove("show");
-      if(id === target) el.classList.add("show");
-    });
-    if(t==="scan"){
-      var sc = document.getElementById("scan");
-      if(sc) setTimeout(function(){ sc.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
-    } else {
-      window.scrollTo({top:0, behavior:"smooth"});
-    }
+    if(t==="chat"){ document.body.classList.add("chat-open"); return; }
+    var target = t==="scan" ? document.getElementById("scan")
+               : t==="desk" ? document.getElementById("col-desk")
+               : t==="chart" ? document.getElementById("col-chart")
+               : document.getElementById("col-trades");
+    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
   };
 });
 
