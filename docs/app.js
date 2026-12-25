@@ -95,7 +95,7 @@ function render(){
   $("tbpct").textContent = (pct>=0?"+":"")+pct.toFixed(2)+"%";
   $("tbpct").className = "pill num "+cls(pct);
   $("stats").textContent = (s.trades||0)+" trades \u00b7 "+(s.wins||0)+"W";
-  $("tbstate").textContent = st.updated ? "LIVE \u00b7 "+ago(st.updated) : "LIVE";
+  var _tb=$("tbstate"); if(_tb) _tb.textContent = st.updated ? "LIVE \u00b7 "+ago(st.updated) : "LIVE";
 
   var curve = st.equity_curve||[];
   if(curve.length>1){
@@ -179,6 +179,15 @@ function render(){
   };
   sc.sort(S[state.sort]||S.alpha);
   sc = state.all ? sc : sc.slice(0, state.limit);
+  var pr = document.getElementById("pairs");
+  if(pr){
+    pr.innerHTML = (st.scan||[]).slice(0,14).map(function(r){
+      var a = r.alpha;
+      return '<div class="pchip'+(state.sel===r.sym?' on':'')+'" data-sym="'+r.sym+'">'+
+        r.sym.replace("USDT","")+'<span class="pc '+(a>0?"up":"dn")+'">'+(a>0?"+":"")+a.toFixed(0)+'</span></div>';
+    }).join("");
+  }
+
   $("scanmeta").innerHTML = (st.universe?st.universe.scanned:sc.length)+" scanned"+
     (state.all ? ' \u00b7 <span style="color:var(--acc);cursor:pointer" id="scanall">less</span>'
                : ' \u00b7 <span style="color:var(--acc);cursor:pointer" id="scanall">all</span>');
@@ -251,9 +260,8 @@ window.AEGIS = {
   setFilter: function(f){ state.filter = f; render(); },
   setLimit: function(n){ state.limit = n||40; render(); },
   tab: function(v){
-    var map = {desk:"col-desk", chart:"col-chart", trades:"col-trades", chat:"col-chat"};
-    var el = document.getElementById(map[v]||"col-desk");
-    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    if(v==="chat"){ var c=document.getElementById("chatsheet"); if(c) c.classList.add("open"); return; }
+    var m=document.getElementById("menusheet"); if(m) m.classList.add("open");
   },
   refresh: loadState,
   draw: function(d){
@@ -310,6 +318,8 @@ window.AEGIS = {
 };
 
 document.addEventListener("click", function(e){
+  var chip = e.target.closest(".pchip");
+  if(chip && chip.dataset.sym){ state.sel = chip.dataset.sym; render(); drawChart(); return; }
   var row = e.target.closest(".sr");
   if(row && row.dataset.sym){ state.sel = row.dataset.sym; render(); drawChart(); return; }
   var tf = e.target.closest(".tf");
@@ -322,20 +332,19 @@ document.addEventListener("click", function(e){
   }
 });
 
-Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(b){
-  b.onclick = function(){
-    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(x){
-      x.classList.toggle("on", x===b);
-    });
-    var t = b.dataset.tab;
-    if(t==="chat"){ document.body.classList.add("chat-open"); return; }
-    var target = t==="scan" ? document.getElementById("scan")
-               : t==="desk" ? document.getElementById("col-desk")
-               : t==="chart" ? document.getElementById("col-chart")
-               : document.getElementById("col-trades");
-    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
-  };
-});
+function openSheet(id){ var el=document.getElementById(id); if(el) el.classList.add("open"); }
+function closeSheet(id){ var el=document.getElementById(id); if(el) el.classList.remove("open"); }
+(function(){
+  function wire(id, fn){ var e=document.getElementById(id); if(e) e.onclick=fn; }
+  wire("fab", function(){ openSheet("chatsheet"); });
+  wire("chatclose", function(){ closeSheet("chatsheet"); });
+  wire("menubtn", function(){ openSheet("menusheet"); });
+  wire("menuclose", function(){ closeSheet("menusheet"); });
+  ["chatsheet","menusheet"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.onclick = function(ev){ if(ev.target===el) closeSheet(id); };
+  });
+})();
 
 window.addEventListener("resize", function(){
   if(state.chart){ state.chart.applyOptions({width: $("chart").clientWidth}); }
@@ -621,12 +630,4 @@ $("csave").onclick = function(){
 };
 addM("ai","أنا AEGIS. أقدر أفتح أي زوج، أغيّر الفريم، أرتّب الفحص، وأوضّح أي رقم على الشاشة.\n"+
   "اسأل بالعربي عادي، أو حط مفتاح API من الاعدادات عشان أبقى أذكى.");
-})();
-
-
-(function(){
-  var fab=document.getElementById("fab");
-  var cl=document.getElementById("chatclose");
-  if(fab) fab.onclick=function(){document.body.classList.add("chat-open");};
-  if(cl) cl.onclick=function(){document.body.classList.remove("chat-open");};
 })();
