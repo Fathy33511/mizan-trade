@@ -6,8 +6,7 @@ var NARROW = window.innerWidth < 900;
 var state = {st:null, sel:null, tf:"15m", chart:null, series:null,
              posLines:[], live:{}, sort:"alpha", filter:null, limit:(NARROW?12:40), all:false};
 var LIVE_BASE = "https://fathy33511.github.io/mizan-trade/";
-var STATE_URL = (location.hostname === "fathy33511.github.io")
-  ? "./state.json" : LIVE_BASE + "state.json";
+var STATE_URL = "https://fathy33511.github.io/mizan-trade/state.json";
 var $ = function(id){ return document.getElementById(id); };
 
 function fmtP(v){
@@ -744,4 +743,3 @@ $("csave").onclick = function(){
 addM("ai","أنا AEGIS. أقدر أفتح أي زوج، أغيّر الفريم، أرتّب الفحص، وأوضّح أي رقم على الشاشة.\n"+
   "اسأل بالعربي عادي، أو حط مفتاح API من الاعدادات عشان أبقى أذكى.");
 })();
-
