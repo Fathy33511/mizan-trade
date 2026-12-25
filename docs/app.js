@@ -200,7 +200,8 @@ function render(){
   $("platmeta").textContent = plats.filter(function(p){return p.on;}).length+" / "+plats.length;
 
   var pos = st.positions||[];
-  $("posmeta").textContent = pos.length+" / 3" + (st.updated ? " \u00b7 engine "+ago(st.updated) : "");
+  var _ageSrc = st.ledger_local && st.last_bar ? new Date(st.last_bar*1000).toISOString() : st.updated;
+  $("posmeta").textContent = pos.length+" / 3" + (_ageSrc ? " \u00b7 "+ago(_ageSrc) : "");
   if(!pos.length){
     $("positions").innerHTML = '<div class="empty">flat \u2014 waiting for a setup</div>';
   } else {
@@ -319,6 +320,8 @@ function loadState(){
     });
 }
 
+window.__aegisState = function(){ return state.st; };
+
 window.AEGIS = {
   findPair: function(q){
     var st = state.st;
@@ -352,6 +355,7 @@ window.AEGIS = {
     render();
   },
   refresh: loadState,
+  refreshView: function(){ render(); },
   draw: function(d){
     if(!d || !d.type) return "nothing to draw";
     if(d.type==="clear"){ state.drawings = []; drawChart(); return "drawings cleared"; }
