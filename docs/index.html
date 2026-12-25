@@ -42,44 +42,41 @@
     <div class="chead"><span class="ctitle">OPEN POSITIONS</span><span class="cmeta" id="posmeta">&mdash;</span></div>
     <div class="cbody" id="positions"><div class="empty">loading&hellip;</div></div>
   </section>
+
+  <div class="details" id="details">
+    <div class="dhead"><span>MORE</span></div>
+
+    <section class="card">
+      <div class="chead"><span class="ctitle">MARKET SCAN</span><span class="cmeta" id="scanmeta">&mdash;</span></div>
+      <div class="cbody">
+        <div class="sh"><span>PAIR</span><span style="text-align:right">ALPHA</span>
+          <span style="text-align:right">24H</span><span style="text-align:right">ATR</span></div>
+        <div id="scan"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="chead"><span class="ctitle">CLOSED TRADES</span><span class="cmeta" id="trmeta">&mdash;</span></div>
+      <div class="cbody" id="trades"><div class="empty">no trades yet</div></div>
+    </section>
+
+    <section class="card">
+      <div class="chead"><span class="ctitle">PLATFORMS &amp; AI</span><span class="cmeta" id="platmeta">&mdash;</span></div>
+      <div class="cbody" id="platforms"></div>
+    </section>
+
+    <section class="card">
+      <div class="acct">
+        <div class="lbl">PAPER EQUITY</div>
+        <div class="eq num" id="eq">&mdash;</div>
+        <div class="row"><span class="pill num" id="pct">&mdash;</span><span class="pill num" id="stats">&mdash;</span></div>
+        <div class="spark" id="spark"></div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <button class="fab" id="fab" aria-label="Chat">&#10022;</button>
-
-<div class="sheet" id="menusheet">
-  <div class="sheet-in">
-    <div class="sheet-hd">
-      <span class="ctitle">MORE</span>
-      <button class="x" id="menuclose">&#215;</button>
-    </div>
-    <div class="sheet-body">
-      <div class="card">
-        <div class="chead"><span class="ctitle">MARKET SCAN</span><span class="cmeta" id="scanmeta">&mdash;</span></div>
-        <div class="cbody">
-          <div class="sh"><span>PAIR</span><span style="text-align:right">ALPHA</span>
-            <span style="text-align:right">24H</span><span style="text-align:right">ATR</span></div>
-          <div id="scan"></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="ctitle">CLOSED TRADES</span><span class="cmeta" id="trmeta">&mdash;</span></div>
-        <div class="cbody" id="trades"><div class="empty">no trades yet</div></div>
-      </div>
-      <div class="card">
-        <div class="chead"><span class="ctitle">PLATFORMS &amp; AI</span><span class="cmeta" id="platmeta">&mdash;</span></div>
-        <div class="cbody" id="platforms"></div>
-      </div>
-      <div class="card">
-        <div class="acct">
-          <div class="lbl">PAPER EQUITY</div>
-          <div class="eq num" id="eq">&mdash;</div>
-          <div class="row"><span class="pill num" id="pct">&mdash;</span><span class="pill num" id="stats">&mdash;</span></div>
-          <div class="spark" id="spark"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <div class="sheet" id="chatsheet">
   <div class="sheet-in">
