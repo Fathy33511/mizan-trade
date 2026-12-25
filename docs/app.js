@@ -246,6 +246,7 @@ function render(){
   }
 
   $("scanmeta").innerHTML = (st.universe?st.universe.scanned:sc.length)+" scanned"+
+    (state.scanLocal ? ' \u00b7 <span style="color:var(--up)">live</span>' : '')+
     (state.all ? ' \u00b7 <span style="color:var(--acc);cursor:pointer" id="scanall">less</span>'
                : ' \u00b7 <span style="color:var(--acc);cursor:pointer" id="scanall">all</span>');
   var sa = document.getElementById("scanall");
@@ -332,6 +333,14 @@ window.AEGIS = {
   tab: function(v){
     if(v==="chat"){ var c=document.getElementById("chatsheet"); if(c) c.classList.add("open"); return; }
     if(window.AEGIS.showView) window.AEGIS.showView(v);
+  },
+  applyScan: function(rows){
+    if(!rows || !rows.length) return;
+    if(!state.st) return;
+    state.st.scan = rows;
+    state.scanLocal = true;
+    state.scanAt = Date.now();
+    render();
   },
   refresh: loadState,
   draw: function(d){
