@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070C">
+<title>AEGIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand"><div class="mark">&AElig;</div><h1>AEGIS</h1></div>
+  <div class="barr">
+    <span class="ldot live" id="ldot"></span>
+    <span class="v num" id="tbeq">&mdash;</span>
+    <span class="pill num" id="tbpct">&mdash;</span>
+  </div>
+</div>
+
+<main class="main">
+  <section class="view on" id="view-chart">
+    <section class="card chartcard">
+      <div class="symbar">
+        <span class="sym" id="csym">&mdash;</span>
+        <span class="px num" id="cpx">&mdash;</span>
+        <span class="tfs">
+          <span class="tf on" data-tf="15m">15m</span>
+          <span class="tf" data-tf="1h">1h</span>
+          <span class="tf" data-tf="4h">4h</span>
+          <a class="tva" id="tvlink" href="#" target="_blank" rel="noopener">TV &nearr;</a>
+        </span>
+      </div>
+      <div id="pairs"></div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="card">
+      <div class="chead"><span class="ctitle">OPEN POSITIONS</span><span class="cmeta" id="posmeta">&mdash;</span></div>
+      <div class="cbody" id="positions"><div class="empty">loading&hellip;</div></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-scan">
+    <section class="card">
+      <div class="chead"><span class="ctitle">MARKET SCAN</span><span class="cmeta" id="scanmeta">&mdash;</span></div>
+      <div class="cbody">
+        <div class="sh"><span>PAIR</span><span style="text-align:right">AGREE</span>
+          <span style="text-align:right">24H</span><span style="text-align:right">ATR</span></div>
+        <div id="scan"></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="view" id="view-trades">
+    <section class="card">
+      <div class="chead"><span class="ctitle">CLOSED TRADES</span><span class="cmeta" id="trmeta">&mdash;</span></div>
+      <div class="cbody" id="trades"><div class="empty">no trades yet</div></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-platforms">
+    <section class="card" id="excard">
+      <div class="chead"><span class="ctitle">EXNESS ACCOUNT</span><span class="cmeta" id="exmeta">not connected</span></div>
+      <div class="cbody" id="exbody"></div>
+    </section>
+
+    <section class="card">
+      <div class="chead"><span class="ctitle">PLATFORMS &amp; AI</span><span class="cmeta" id="platmeta">&mdash;</span></div>
+      <div class="cbody" id="platforms"></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-equity">
+    <section class="card">
+      <div class="acct">
+        <div class="lbl">PAPER EQUITY</div>
+        <div class="eq num" id="eq">&mdash;</div>
+        <div class="row"><span class="pill num" id="pct">&mdash;</span><span class="pill num" id="stats">&mdash;</span></div>
+        <div class="spark" id="spark"></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-view="chart"><span class="tg">&#9679;</span>CHART</button>
+  <button class="tab" data-view="scan"><span class="tg">&#9650;</span>SCAN</button>
+  <button class="tab" data-view="trades"><span class="tg">&#9632;</span>TRADES</button>
+  <button class="tab" data-view="platforms"><span class="tg">&#9670;</span>PLATFORM</button>
+  <button class="tab" data-view="equity"><span class="tg">&#9633;</span>EQUITY</button>
+</nav>
+
+<button class="fab" id="fab" aria-label="Chat">&#10022;</button>
+
+<div class="sheet" id="chatsheet">
+  <div class="sheet-in">
+    <div class="sheet-hd">
+      <span class="mark" style="width:22px;height:22px;border-radius:7px;font-size:11px">&#198;</span>
+      <span class="ctitle" style="margin-left:2px">AEGIS</span>
+      <button class="x" id="cfgbtn" style="margin-left:auto;font-size:13px">&#9881;</button>
+      <button class="x" id="chatclose">&#215;</button>
+    </div>
+    <div class="cfg" id="cfg">
+      <label>PROVIDER</label>
+      <select id="cprov">
+        <option value="local">Built-in (no key)</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="groq">Groq</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI / compatible</option>
+      </select>
+      <label>API KEY</label>
+      <input id="ckey" type="password" placeholder="paste your key" autocomplete="off">
+      <div class="row">
+        <div><label>MODEL</label><input id="cmodel" placeholder="gemini-2.5-flash"></div>
+        <div><label>ENDPOINT</label><input id="curl" placeholder="auto"></div>
+      </div>
+      <button class="save" id="csave">Save</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="qs" id="qs">
+      <button data-q="إيه أقوى فرصة دلوقتي؟">أقوى فرصة</button>
+      <button data-q="إيه وضعي؟">وضعي</button>
+      <button data-q="ارسم فيبوناتشي">فيبوناتشي</button>
+      <button data-q="ارسم دعم ومقاومة">دعم/مقاومة</button>
+      <button data-q="امسح الرسم">امسح</button>
+    </div>
+    <form class="cform" id="cform">
+      <input id="cin" placeholder="اسأل أو قول أمر&hellip;" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="scan.js?v=19"></script>
+<script src="ledger.js?v=19"></script>
+<script src="app.js?v=19"></script>
+
+</body>
+</html>
