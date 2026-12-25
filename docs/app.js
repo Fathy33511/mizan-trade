@@ -261,7 +261,7 @@ window.AEGIS = {
   setLimit: function(n){ state.limit = n||40; render(); },
   tab: function(v){
     if(v==="chat"){ var c=document.getElementById("chatsheet"); if(c) c.classList.add("open"); return; }
-    var m=document.getElementById("menusheet"); if(m) m.classList.add("open");
+    var d=document.getElementById("details"); if(d) d.scrollIntoView({behavior:"smooth", block:"start"});
   },
   refresh: loadState,
   draw: function(d){
@@ -338,9 +338,11 @@ function closeSheet(id){ var el=document.getElementById(id); if(el) el.classList
   function wire(id, fn){ var e=document.getElementById(id); if(e) e.onclick=fn; }
   wire("fab", function(){ openSheet("chatsheet"); });
   wire("chatclose", function(){ closeSheet("chatsheet"); });
-  wire("menubtn", function(){ openSheet("menusheet"); });
-  wire("menuclose", function(){ closeSheet("menusheet"); });
-  ["chatsheet","menusheet"].forEach(function(id){
+  wire("menubtn", function(){
+    var d=document.getElementById("details");
+    if(d) d.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  ["chatsheet"].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.onclick = function(ev){ if(ev.target===el) closeSheet(id); };
   });
