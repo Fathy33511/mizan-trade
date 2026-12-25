@@ -186,3 +186,26 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
   #col-chat .card{border-radius:16px 16px 0 0;border-bottom:none;margin:0;height:100%;
     max-height:none}
 }
+@media (max-width:900px){
+  .shell{display:block;height:auto;min-height:100dvh}
+  .grid{display:flex;flex-direction:column;gap:10px;padding:10px 10px 84px;
+        overflow:visible;height:auto}
+  .col{display:flex !important;flex-direction:column;gap:10px;min-height:0;
+       overflow:visible;max-height:none}
+  .card{max-height:none !important}
+  #chart{height:290px;min-height:290px}
+  .cbody{overflow:visible;max-height:none}
+  #col-chat{position:fixed;left:0;right:0;bottom:0;top:8vh;z-index:70;display:none;
+    padding:0;margin:0;background:var(--bg);overflow:hidden}
+  body.chat-open #col-chat{display:flex}
+  body.chat-open{overflow:hidden}
+  #col-chat .card{border-radius:16px 16px 0 0;border-bottom:none;margin:0;height:100%}
+  .msgs{max-height:none}
+  .tabs{display:block}
+  .topbar{position:sticky;top:0;z-index:40}
+  .fab{display:grid}
+}
+@media (max-width:900px){
+  #col-chat{display:none !important}
+  body.chat-open #col-chat{display:flex !important}
+}
