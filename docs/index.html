@@ -12,58 +12,56 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-  <div class="topbar">
-    <div class="brand"><div class="mark">&AElig;</div><h1>AEGIS</h1></div>
-    <div class="tb-eq">
-      <span class="pill" id="tbstate">LIVE</span>
-      <span class="v num" id="tbeq">&mdash;</span>
-      <span class="pill num" id="tbpct">&mdash;</span>
-    </div>
+
+<div class="bar">
+  <div class="brand"><div class="mark">&AElig;</div><h1>AEGIS</h1></div>
+  <div class="barr">
+    <span class="v num" id="tbeq">&mdash;</span>
+    <span class="pill num" id="tbpct">&mdash;</span>
+    <button class="icobtn" id="menubtn" aria-label="More">&#8943;</button>
   </div>
-  <div class="grid">
-    <div class="col col-left show" id="col-desk">
-      <div class="card">
-        <div class="acct">
-          <div class="lbl">PAPER EQUITY</div>
-          <div class="eq num" id="eq">&mdash;</div>
-          <div class="row">
-            <span class="pill num" id="pct">&mdash;</span>
-            <span class="pill num" id="stats">&mdash;</span>
-          </div>
-          <div class="spark" id="spark"></div>
-        </div>
-      </div>
+</div>
+
+<main class="main">
+  <section class="card chartcard">
+    <div class="symbar">
+      <span class="sym" id="csym">&mdash;</span>
+      <span class="px num" id="cpx">&mdash;</span>
+      <span class="tfs">
+        <span class="tf on" data-tf="15m">15m</span>
+        <span class="tf" data-tf="1h">1h</span>
+        <span class="tf" data-tf="4h">4h</span>
+        <a class="tva" id="tvlink" href="#" target="_blank" rel="noopener">TV &nearr;</a>
+      </span>
     </div>
-    <div class="col col-center" id="col-chart">
-      <div class="card grow">
-        <div class="symbar">
-          <span class="sym" id="csym">&mdash;</span>
-          <span class="px num" id="cpx">&mdash;</span>
-          <span class="tfs">
-            <span class="tf on" data-tf="15m">15m</span>
-            <span class="tf" data-tf="1h">1h</span>
-            <span class="tf" data-tf="4h">4h</span>
-            <a class="tva" id="tvlink" href="#" target="_blank" rel="noopener">TV &nearr;</a>
-          </span>
-        </div>
-        <div id="chart"></div>
-      </div>
-      <div class="card" style="flex:0 0 auto">
-        <div class="chead"><span class="ctitle">OPEN POSITIONS</span><span class="cmeta" id="posmeta">&mdash;</span></div>
-        <div class="cbody" id="positions"><div class="empty">loading&hellip;</div></div>
-      </div>
-      <div class="card" style="flex:0 0 40%;min-height:170px">
+    <div id="pairs"></div>
+    <div id="chart"></div>
+  </section>
+
+  <section class="card">
+    <div class="chead"><span class="ctitle">OPEN POSITIONS</span><span class="cmeta" id="posmeta">&mdash;</span></div>
+    <div class="cbody" id="positions"><div class="empty">loading&hellip;</div></div>
+  </section>
+</main>
+
+<button class="fab" id="fab" aria-label="Chat">&#10022;</button>
+
+<div class="sheet" id="menusheet">
+  <div class="sheet-in">
+    <div class="sheet-hd">
+      <span class="ctitle">MORE</span>
+      <button class="x" id="menuclose">&#215;</button>
+    </div>
+    <div class="sheet-body">
+      <div class="card">
         <div class="chead"><span class="ctitle">MARKET SCAN</span><span class="cmeta" id="scanmeta">&mdash;</span></div>
         <div class="cbody">
           <div class="sh"><span>PAIR</span><span style="text-align:right">ALPHA</span>
             <span style="text-align:right">24H</span><span style="text-align:right">ATR</span></div>
-          <div id="scan"><div class="empty">loading&hellip;</div></div>
+          <div id="scan"></div>
         </div>
       </div>
-    </div>
-    <div class="col col-right" id="col-trades">
-      <div class="card grow">
+      <div class="card">
         <div class="chead"><span class="ctitle">CLOSED TRADES</span><span class="cmeta" id="trmeta">&mdash;</span></div>
         <div class="cbody" id="trades"><div class="empty">no trades yet</div></div>
       </div>
@@ -71,57 +69,59 @@
         <div class="chead"><span class="ctitle">PLATFORMS &amp; AI</span><span class="cmeta" id="platmeta">&mdash;</span></div>
         <div class="cbody" id="platforms"></div>
       </div>
-    </div>
-    <div class="col col-chat" id="col-chat">
-      <div class="card grow">
-        <div class="chead">
-          <span class="ctitle">AEGIS CHAT</span>
-          <button class="tf" id="chatclose">CLOSE</button>
-          <button class="tf" id="cfgbtn" style="margin-left:auto">SETUP</button>
+      <div class="card">
+        <div class="acct">
+          <div class="lbl">PAPER EQUITY</div>
+          <div class="eq num" id="eq">&mdash;</div>
+          <div class="row"><span class="pill num" id="pct">&mdash;</span><span class="pill num" id="stats">&mdash;</span></div>
+          <div class="spark" id="spark"></div>
         </div>
-        <div class="cfg" id="cfg">
-          <label>PROVIDER</label>
-          <select id="cprov">
-            <option value="local">Built-in (no key)</option>
-            <option value="gemini">Google Gemini</option>
-            <option value="groq">Groq</option>
-            <option value="openrouter">OpenRouter</option>
-            <option value="deepseek">DeepSeek</option>
-            <option value="openai">OpenAI / compatible</option>
-          </select>
-          <label>API KEY</label>
-          <input id="ckey" type="password" placeholder="paste your key" autocomplete="off">
-          <div class="row">
-            <div><label>MODEL</label><input id="cmodel" placeholder="gemini-2.5-flash"></div>
-            <div><label>ENDPOINT</label><input id="curl" placeholder="auto"></div>
-          </div>
-          <button class="save" id="csave">Save</button>
-        </div>
-        <div class="msgs" id="msgs"></div>
-        <div class="qs" id="qs">
-          <button data-q="إيه أقوى فرصة دلوقتي؟">أقوى فرصة</button>
-          <button data-q="إيه وضعي؟">وضعي</button>
-          <button data-q="وضّح لي الصفقات المفتوحة">الصفقات</button>
-          <button data-q="ليه الأرقام كده؟">ليه؟</button>
-        </div>
-        <form class="cform" id="cform">
-          <input id="cin" placeholder="اسأل أو قول أمر&hellip;" autocomplete="off">
-          <button type="submit">Send</button>
-        </form>
       </div>
     </div>
   </div>
 </div>
-<button class="fab" id="fab" aria-label="Chat">&#10022;</button>
-<div class="tabs">
-  <div class="tabs-in">
-    <button data-tab="desk" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><span>DESK</span></button>
-    <button data-tab="chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 18V9M9 18V5M14 18v-6M19 18V7"/></svg><span>CHART</span></button>
-    <button data-tab="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>SCAN</span></button>
-    <button data-tab="trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>TRADES</span></button>
-    <button data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.2A8 8 0 0 1 21 12z"/></svg><span>CHAT</span></button>
+
+<div class="sheet" id="chatsheet">
+  <div class="sheet-in">
+    <div class="sheet-hd">
+      <span class="mark" style="width:22px;height:22px;border-radius:7px;font-size:11px">&#198;</span>
+      <span class="ctitle" style="margin-left:2px">AEGIS</span>
+      <button class="x" id="cfgbtn" style="margin-left:auto;font-size:13px">&#9881;</button>
+      <button class="x" id="chatclose">&#215;</button>
+    </div>
+    <div class="cfg" id="cfg">
+      <label>PROVIDER</label>
+      <select id="cprov">
+        <option value="local">Built-in (no key)</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="groq">Groq</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI / compatible</option>
+      </select>
+      <label>API KEY</label>
+      <input id="ckey" type="password" placeholder="paste your key" autocomplete="off">
+      <div class="row">
+        <div><label>MODEL</label><input id="cmodel" placeholder="gemini-2.5-flash"></div>
+        <div><label>ENDPOINT</label><input id="curl" placeholder="auto"></div>
+      </div>
+      <button class="save" id="csave">Save</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="qs" id="qs">
+      <button data-q="إيه أقوى فرصة دلوقتي؟">أقوى فرصة</button>
+      <button data-q="إيه وضعي؟">وضعي</button>
+      <button data-q="ارسم فيبوناتشي">فيبوناتشي</button>
+      <button data-q="ارسم دعم ومقاومة">دعم/مقاومة</button>
+      <button data-q="امسح الرسم">امسح</button>
+    </div>
+    <form class="cform" id="cform">
+      <input id="cin" placeholder="اسأل أو قول أمر&hellip;" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
   </div>
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>
