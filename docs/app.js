@@ -5,6 +5,9 @@ var API = "https://data-api.binance.vision/api/v3";
 var NARROW = window.innerWidth < 900;
 var state = {st:null, sel:null, tf:"15m", chart:null, series:null,
              posLines:[], live:{}, sort:"alpha", filter:null, limit:(NARROW?12:40), all:false};
+var LIVE_BASE = "https://fathy33511.github.io/mizan-trade/";
+var STATE_URL = (location.hostname === "fathy33511.github.io")
+  ? "./state.json" : LIVE_BASE + "state.json";
 var $ = function(id){ return document.getElementById(id); };
 
 function fmtP(v){
@@ -99,6 +102,8 @@ function render(){
   var s = st.stats||{};
 
   $("eq").textContent = "$"+eq.toFixed(2);
+  var _ld=$("ldot");
+  if(_ld){ _ld.className = "ldot " + (state.isLive === false ? "snap" : "live"); }
   $("tbeq").textContent = "$"+eq.toFixed(2);
   $("pct").textContent = (pct>=0?"+":"")+pct.toFixed(2)+"%";
   $("pct").className = "pill num "+cls(pct);
@@ -240,15 +245,29 @@ function tick(){
     }).catch(function(){});
 }
 
+function applyState(st, live){
+  if(!st || !st.scan) return false;
+  state.st = st;
+  state.isLive = live;
+  if(!state.sel && st.scan.length) state.sel = st.scan[0].sym;
+  render(); drawChart();
+  return true;
+}
+
 function loadState(){
-  fetch("./state.json?t="+Date.now(),{cache:"no-store"})
+  fetch(STATE_URL+"?t="+Date.now(),{cache:"no-store"})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(st){
-      if(!st) return;
-      state.st = st;
-      if(!state.sel && st.scan && st.scan.length) state.sel = st.scan[0].sym;
-      render(); drawChart();
-    }).catch(function(){});
+      if(applyState(st, true)) return;
+      throw new Error("no state");
+    })
+    .catch(function(){
+      if(state.st) return;                     // keep what we already show
+      fetch("./state.json",{cache:"no-store"}) // snapshot baked into the app
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(st){ applyState(st, false); })
+        .catch(function(){});
+    });
 }
 
 window.AEGIS = {
