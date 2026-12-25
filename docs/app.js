@@ -57,6 +57,7 @@ function drawChart(){
       var cs = raw.map(function(k){
         return {time:Math.floor(+k[0]/1000), open:+k[1], high:+k[2], low:+k[3], close:+k[4]};
       });
+      state.candles = cs;
       state.series.setData(cs);
       state.posLines.forEach(function(l){ try{ state.series.removePriceLine(l); }catch(e){} });
       state.posLines = [];
@@ -74,6 +75,7 @@ function drawChart(){
         add(p.sl,"#FF4D6D","SL",2);
         add(p.tp,"#0FE39B","TP",2);
       }
+      if(window.applyDrawings) applyDrawings(cs);
       state.chart.timeScale().fitContent();
     })
     .catch(function(){ $("cpx").textContent = "feed error"; });
@@ -249,6 +251,26 @@ window.AEGIS = {
     if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
   },
   refresh: loadState,
+  draw: function(d){
+    if(!d || !d.type) return "nothing to draw";
+    if(d.type==="clear"){ state.drawings = []; drawChart(); return "drawings cleared"; }
+    if(d.type==="sr"){
+      var sw2 = swing(40);
+      if(!sw2) return "no candles yet";
+      state.drawings.push({type:"level", price:sw2.high, color:"#FF4D6D", label:"RES"});
+      state.drawings.push({type:"level", price:sw2.low,  color:"#0FE39B", label:"SUP"});
+      drawChart(); return "support and resistance drawn";
+    }
+    if(d.type==="fib" && (d.high==null || d.low==null)){
+      var sw = swing(d.win||60);
+      if(!sw) return "no candles yet";
+      d.high = sw.high; d.low = sw.low;
+    }
+    state.drawings.push(d);
+    drawChart();
+    return "drew "+d.type;
+  },
+  clearDrawings: function(){ state.drawings = []; drawChart(); return "drawings cleared"; },
   snapshot: function(){
     var st = state.st; if(!st) return {};
     var eq = st.equity_now!=null ? st.equity_now : st.equity;
@@ -325,6 +347,72 @@ initChart();
 loadState();
 setInterval(tick, 60000);
 setInterval(loadState, 60000);
+
+/* ================= drawing layer ================= */
+window.applyDrawings = applyDrawings;
+state.drawings = [];
+state.drawSeries = [];
+
+function clearDrawings(){
+  state.drawSeries.forEach(function(s){ try{ state.chart.removeSeries(s); }catch(e){} });
+  state.drawSeries = [];
+  if(state.series){ try{ state.series.setMarkers([]); }catch(e){} }
+}
+
+function applyDrawings(cs){
+  if(!state.chart || !state.series || !cs || cs.length<10) return;
+  clearDrawings();
+  var last = cs[cs.length-1];
+  var n = cs.length;
+  function tAt(i){ var k = Math.max(0, Math.min(n-1, i)); return cs[k].time; }
+
+  state.drawings.forEach(function(d){
+    if(d.type==="level" && isFinite(d.price)){
+      state.drawSeries.push(state.series.createPriceLine({
+        price:d.price, color:d.color||"#2AD4EE", lineWidth:2, lineStyle:0,
+        axisLabelVisible:true, title:d.label||"" }));
+      return;
+    }
+    if(d.type==="fib"){
+      var hi = d.high, lo = d.low;
+      var span = Math.abs(hi-lo);
+      if(!isFinite(hi)||!isFinite(lo)||span<=0) return;
+      var up = hi > lo;
+      [0,0.236,0.382,0.5,0.618,0.786,1].forEach(function(r){
+        var price = up ? hi - span*r : lo + span*r;
+        var col = (r===0||r===1) ? "#7A879C" : (Math.abs(r-0.618)<0.001 ? "#F5B83D" : "#A78BFA");
+        state.drawSeries.push(state.series.createPriceLine({
+          price:price, color:col, lineWidth:1, lineStyle:2,
+          axisLabelVisible:true, title:"FIB "+(r*100).toFixed(1)+"%" }));
+      });
+      return;
+    }
+    if(d.type==="line"){
+      var i1 = (d.i1!=null)? d.i1 : -40, i2 = (d.i2!=null)? d.i2 : 0;
+      var s = state.chart.addLineSeries({
+        color:d.color||"#2AD4EE", lineWidth:2, priceLineVisible:false, lastValueVisible:false });
+      s.setData([{time:tAt(n-1+i1), value:d.p1}, {time:tAt(n-1+i2), value:d.p2}]);
+      state.drawSeries.push(s);
+      return;
+    }
+  });
+
+  var marks = state.drawings.filter(function(d){ return d.type==="marker"; }).map(function(d){
+    return {time:tAt(n-1+(d.i!=null?d.i:0)), position:d.position||"aboveBar",
+            color:d.color||"#2AD4EE", shape:d.shape||"circle", text:d.text||""};
+  });
+  if(marks.length) state.series.setMarkers(marks);
+}
+
+function swing(win){
+  var cs = state.candles || [];
+  var s = cs.slice(-(win||60));
+  if(!s.length) return null;
+  var hi = -Infinity, lo = Infinity;
+  s.forEach(function(c){ if(c.high>hi) hi=c.high; if(c.low<lo) lo=c.low; });
+  return {high:hi, low:lo};
+}
+
 })();
 
 (function(){
@@ -384,6 +472,12 @@ function runAction(a){
     if(["desk","scan","trades"].indexOf(tv)>=0){ api.tab(tv); return "tab="+tv; }
     return "";
   }
+  if(t==="draw"){ return api.draw ? api.draw(a.drawing||a) : ""; }
+  if(t==="draw_fib"){ return api.draw ? api.draw({type:"fib", win:a.win||60}) : ""; }
+  if(t==="draw_level"){ return api.draw ? api.draw({type:"level", price:Number(a.price), label:a.label||"", color:a.color}) : ""; }
+  if(t==="draw_line"){ return api.draw ? api.draw({type:"line", p1:Number(a.p1), p2:Number(a.p2), i1:a.i1, i2:a.i2}) : ""; }
+  if(t==="draw_sr"){ return api.draw ? api.draw({type:"sr"}) : ""; }
+  if(t==="clear_drawings"){ return api.clearDrawings ? api.clearDrawings() : ""; }
   if(t==="refresh"){ api.refresh(); return "refreshed"; }
   if(t==="status"){ return JSON.stringify(api.snapshot? api.snapshot():{}); }
   if(t==="explain"){ return api.explain? api.explain(a.pair?String(a.pair).toUpperCase():null) : ""; }
@@ -417,6 +511,15 @@ function localReply(q){
   if(says(["ليه","لماذا","why","فسر","اشرح"])){
     return api.explain? api.explain(null) : "";
   }
+  if(says(["امسح","مسح","شيل الرسم","clear"])){
+    return api.clearDrawings ? api.clearDrawings() : "cleared";
+  }
+  if(says(["فيبوناتشي","فيبو","fib","fibonacci"])){
+    return api.draw ? api.draw({type:"fib"}) : "";
+  }
+  if(says(["دعم ومقاومة","دعم ومقاومه","support","resistance"])){
+    return api.draw ? api.draw({type:"sr"}) : "";
+  }
   if(says(["ذهب","gold","xau"])){ api.select("PAXGUSDT"); return "فتحت الذهب."; }
   if(says(["بتكوين","btc","بيتكوين"])){ api.select("BTCUSDT"); return "فتحت BTC."; }
   if(says(["سكان","scan","فحص"])){ api.tab("scan"); return "دي قايمة الفحص."; }
@@ -441,8 +544,13 @@ function systemPrompt(){
   '{"type":"tab","value":"desk|scan|trades"}\n'+
   '{"type":"refresh"}\n'+
   '{"type":"explain","pair":"BTC"}\n'+
+  '{"type":"draw_fib"}\n'+
+  '{"type":"draw_level","price":49200,"label":"RES"}\n'+
+  '{"type":"draw_line","p1":48000,"p2":49500,"i1":-40,"i2":0}\n'+
+  '{"type":"draw_sr"}\n'+
+  '{"type":"clear_drawings"}\n'+
   '{"type":"status"}\n\n'+
-  "RULES: map the request to the right action and do it. Never invent prices, use STATE. "+
+  "RULES: you can DRAW on the chart - fibonacci (draw_fib), horizontal levels (draw_level), trend lines (draw_line with prices and bar offsets i1/i2), auto support and resistance (draw_sr), and clear_drawings. When the user asks for a drawing, do it. Map the request to the right action and do it. Never invent prices, use STATE. "+
   "Keep reply to one or two short sentences.";
 }
 
