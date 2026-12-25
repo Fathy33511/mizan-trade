@@ -1,0 +1,13 @@
+{
+  "signal_mode": "consensus",
+  "quorum": 5,
+  "strategies": ["kalman", "zrev", "flow", "eff", "ema", "rsi", "macd", "boll", "donch", "vwap"],
+  "timeframe": "15m",
+  "risk_pct": 0.01,
+  "max_open_positions": 3,
+  "max_daily_loss_pct": 0.03,
+  "universe_size": 45,
+  "min_quote_volume": 5000000.0,
+  "min_atr_pct": 0.15,
+  "alpha_threshold": 35.0
+}
