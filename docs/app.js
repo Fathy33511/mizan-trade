@@ -94,6 +94,43 @@ function agreeBar(r){
   return '<div class="ag" style="color:'+col+'"><div class="agb">'+cells+'</div><b>'+n+'/'+tot+'</b></div>';
 }
 
+function renderExness(st){
+  var box = $("exbody"), meta = $("exmeta");
+  if(!box) return;
+  var a = st.account || null;
+  if(a && a.login){
+    meta.innerHTML = '<span style="color:var(--up)">connected</span>';
+    box.innerHTML =
+      '<div class="exrow"><span class="exk">SERVER</span><span class="exv">'+(a.server||"\u2014")+'</span></div>'+
+      '<div class="exrow"><span class="exk">ACCOUNT</span><span class="exv">'+a.login+'</span></div>'+
+      '<div class="exrow"><span class="exk">TYPE</span><span class="exv">'+(a.type||"\u2014")+'</span></div>'+
+      '<div class="exrow"><span class="exk">BALANCE</span><span class="exv num">'+(a.balance!=null?("$"+Number(a.balance).toFixed(2)):"\u2014")+'</span></div>'+
+      (a.synced?('<div class="exnote">آخر تحديث '+ago(a.synced)+'</div>'):'');
+    return;
+  }
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem("aegis_ex")||"{}"); }catch(e){}
+  meta.textContent = saved.login ? "saved \u00b7 not linked" : "not connected";
+  box.innerHTML =
+    '<div class="exf">'+
+      '<input id="exserver" placeholder="Server \u00b7 Exness-MT5Trial8" value="'+(saved.server||"")+'">'+
+      '<input id="exlogin" inputmode="numeric" placeholder="Account number" value="'+(saved.login||"")+'">'+
+      '<button id="exconn">CONNECT</button>'+
+    '</div>'+
+    '<div class="exnote">'+(saved.login
+      ? "محفوظ. الربط النهائي بيتم من الشات \u2014 الباسورد بيجيلك في لينك آمن مش من هنا."
+      : "الباسورد بيتبعت في لينك آمن، مش من هنا.")+'</div>';
+  var btn = $("exconn");
+  if(btn) btn.onclick = function(){
+    var sv = ($("exserver").value||"").trim(), lg = ($("exlogin").value||"").trim();
+    if(!sv || !lg){ addM("sys","اكتب السيرفر ورقم الحساب الأول."); return; }
+    try{ localStorage.setItem("aegis_ex", JSON.stringify({server:sv, login:lg})); }catch(e){}
+    addM("sys","حفظت: "+sv+" \u00b7 "+lg+"\nابعتهملي في الشات وأنا أكمّل الربط وأبعتلك لينك الباسورد.");
+    openSheet("chatsheet");
+    render();
+  };
+}
+
 function render(){
   var st = state.st; if(!st) return;
   var eq = st.equity_now!=null ? st.equity_now : st.equity;
@@ -149,6 +186,8 @@ function render(){
       '<div><div class="pname">'+p.n+'</div><div class="psub">'+p.s+'</div></div>'+
       '<div class="pval '+(p.on?"up":"dim2")+'">'+p.v+'</div></div>';
   }).join("");
+  renderExness(st);
+
   $("platmeta").textContent = plats.filter(function(p){return p.on;}).length+" / "+plats.length;
 
   var pos = st.positions||[];
