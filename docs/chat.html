@@ -1,0 +1,40 @@
+<button class="fab" id="fab" aria-label="Ask AEGIS">&#10022;</button>
+<div class="sheet" id="sheet">
+  <div class="sheet-in">
+    <div class="sheet-hd">
+      <span class="mark" style="width:22px;height:22px;border-radius:7px;font-size:11px">&#198;</span>
+      <h3>AEGIS</h3>
+      <button class="x" id="cfgbtn" title="AI provider">&#9881;</button>
+      <button class="x" id="close">&#215;</button>
+    </div>
+    <div class="cfg" id="cfg">
+      <label>PROVIDER</label>
+      <select id="cprov">
+        <option value="local">Built-in (no key needed)</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="groq">Groq</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI / compatible</option>
+      </select>
+      <label>API KEY</label>
+      <input id="ckey" type="password" placeholder="paste your key" autocomplete="off">
+      <div class="row">
+        <div><label>MODEL</label><input id="cmodel" placeholder="gemini-2.5-flash"></div>
+        <div><label>ENDPOINT</label><input id="curl" placeholder="auto"></div>
+      </div>
+      <button class="save" id="csave">Save</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="qs" id="qs">
+      <button data-q="إيه أقوى فرصة دلوقتي؟">أقوى فرصة</button>
+      <button data-q="إيه وضعي؟">وضعي</button>
+      <button data-q="وضّح لي الصفقات المفتوحة">الصفقات</button>
+      <button data-q="ليه الأرقام كده؟">ليه؟</button>
+    </div>
+    <form class="cform" id="cform">
+      <input id="cin" placeholder="اسأل أو قول أمر…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
