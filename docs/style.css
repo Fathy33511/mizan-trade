@@ -34,7 +34,7 @@ body{padding-bottom:26px}
 .chead{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}
 .ctitle{font-size:9.5px;font-weight:800;letter-spacing:.15em;color:var(--dim)}
 .cmeta{margin-left:auto;font-size:9.5px;color:var(--dim2);font-family:var(--mono)}
-.cbody{max-height:52vh;overflow-y:auto}
+.cbody{padding-bottom:2px;max-height:52vh;overflow-y:auto}
 .cbody::-webkit-scrollbar{width:5px}
 .cbody::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
 .symbar{display:flex;align-items:center;gap:9px;padding:9px 12px;
@@ -179,3 +179,18 @@ body{padding-bottom:26px}
 .ldot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:2px}
 .ldot.live{background:var(--up);box-shadow:0 0 6px rgba(15,227,155,.65)}
 .ldot.snap{background:#F5A524;box-shadow:0 0 6px rgba(245,165,36,.55)}
+
+/* ---- exness connect card ---- */
+.exf{display:flex;flex-direction:column;gap:7px}
+.exf input{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;
+  padding:10px 11px;color:var(--txt);font-size:12px;font-family:inherit;outline:none}
+.exf input:focus{border-color:rgba(42,212,238,.45)}
+.exf button{margin-top:2px;background:var(--acc);border:none;border-radius:9px;padding:11px;
+  color:#04060A;font-weight:800;font-size:11.5px;letter-spacing:.06em;cursor:pointer}
+.exnote{margin-top:9px;font-size:10.5px;line-height:1.5;color:var(--dim)}
+.exrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);font-size:11.5px}
+.exrow:last-child{border-bottom:none}
+.exk{font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--dim)}
+.exv{font-weight:600;color:var(--txt)}
+#exbody{padding-bottom:14px}
