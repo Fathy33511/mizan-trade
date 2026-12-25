@@ -2160,5 +2160,13 @@
   "risk_pct": 0.01,
   "max_open_positions": 3,
   "alpha_threshold": 35.0
+ },
+ "account": {
+  "server": "Exness web",
+  "login": "475026114",
+  "type": "demo",
+  "balance": 1627.47,
+  "equity": 1627.37,
+  "synced": "2026-12-25T01:13:05Z"
  }
 }
