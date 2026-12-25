@@ -133,7 +133,16 @@ function renderExness(st){
 
 function render(){
   var st = state.st; if(!st) return;
-  var eq = st.equity_now!=null ? st.equity_now : st.equity;
+  // mark the account to the live price on screen instead of the last engine write,
+  // so the headline number moves even when the scheduled engine run is late
+  var _unreal = 0;
+  (st.positions||[]).forEach(function(p){
+    var lv = state.live[p.sym] || p.mark || p.entry;
+    var mv = p.dir==="long" ? (lv-p.entry) : (p.entry-lv);
+    _unreal += mv * p.qty;
+  });
+  var eq = (st.equity||0) + _unreal;
+  state.unreal = _unreal;
   var start = st.start_equity||1000;
   var pct = ((eq-start)/start)*100;
   var s = st.stats||{};
@@ -191,7 +200,7 @@ function render(){
   $("platmeta").textContent = plats.filter(function(p){return p.on;}).length+" / "+plats.length;
 
   var pos = st.positions||[];
-  $("posmeta").textContent = pos.length+" / 3";
+  $("posmeta").textContent = pos.length+" / 3" + (st.updated ? " \u00b7 engine "+ago(st.updated) : "");
   if(!pos.length){
     $("positions").innerHTML = '<div class="empty">flat \u2014 waiting for a setup</div>';
   } else {
