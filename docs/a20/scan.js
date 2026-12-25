@@ -113,8 +113,8 @@
       if (!tick || !tick.length) throw new Error("ticker");
       var list = tick.filter(function (t) {
         return /USDT$/.test(t.symbol) && STABLE.indexOf(t.symbol.slice(0, -4)) < 0 &&
-          parseFloat(t.quoteVolume) >= MINQV;
-      }).sort(function (a, b) { return parseFloat(b.quoteVolume) - parseFloat(a.quoteVolume); })
+          t.qv >= MINQV;
+      }).sort(function (a, b) { return b.qv - a.qv; })
         .slice(0, MAXPAIRS);
       var out = [], i = 0;
       function next() {
@@ -126,8 +126,8 @@
             var e = evaluate(bars);
             if (e.atr_pct >= MINATR) {
               out.push({ sym: sym, price: e.price, alpha: Math.round(e.agree * 10 * (e.dir === "long" ? 1 : -1)),
-                regime: e.regime, atr_pct: +e.atr_pct.toFixed(3), chg24: +parseFloat(t.priceChangePercent).toFixed(2),
-                qv: +parseFloat(t.quoteVolume), agree: e.agree, dir: e.dir, votes: e.votes });
+                regime: e.regime, atr_pct: +e.atr_pct.toFixed(3), chg24: +(+t.chg24 || 0).toFixed(2),
+                qv: +t.qv, agree: e.agree, dir: e.dir, votes: e.votes });
             }
           }
           setTimeout(next, 40);
