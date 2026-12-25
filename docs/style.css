@@ -166,3 +166,12 @@ body{padding-bottom:26px}
 .tab.on{color:var(--acc)}
 .tab.on .tg{opacity:1}
 .fab{bottom:calc(72px + env(safe-area-inset-bottom))}
+
+/* ---- consensus meter ---- */
+.ag{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.agb{display:flex;gap:1.5px}
+.agb i{display:block;width:3px;height:9px;border-radius:1px;background:rgba(255,255,255,.10)}
+.ag b{font-family:var(--mono,monospace);font-size:9.5px;font-weight:700;letter-spacing:-.2px}
+.cagree{font-family:var(--mono,monospace);font-size:9px;font-weight:700;color:var(--acc);
+  background:rgba(42,212,238,.10);border:1px solid rgba(42,212,238,.22);
+  border-radius:5px;padding:1px 4px;letter-spacing:-.2px}
