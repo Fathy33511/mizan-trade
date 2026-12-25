@@ -149,8 +149,20 @@ body{padding-bottom:26px}
 .cfg .save{width:100%;margin-top:9px;background:var(--acc);border:none;border-radius:8px;
   padding:9px;color:#04060A;font-weight:800;font-size:11.5px;cursor:pointer}
 
-/* ---- details section below the fold ---- */
-.details{display:flex;flex-direction:column;gap:10px;padding-bottom:92px}
-.dhead{display:flex;align-items:center;gap:10px;margin:16px 2px 2px}
-.dhead span{font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--dim)}
-.dhead:before,.dhead:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---- bottom tab bar ---- */
+.main{padding-bottom:84px}
+.view{display:none;flex-direction:column;gap:10px}
+.view.on{display:flex}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;
+  background:rgba(9,13,21,.96);border-top:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;padding:5px 2px 4px;cursor:pointer;
+  color:var(--dim);font-family:inherit;font-size:8.5px;font-weight:700;
+  letter-spacing:.09em;line-height:1}
+.tab .tg{font-size:8px;line-height:1;opacity:.55}
+.tab.on{color:var(--acc)}
+.tab.on .tg{opacity:1}
+.fab{bottom:calc(72px + env(safe-area-inset-bottom))}
