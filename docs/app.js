@@ -81,6 +81,16 @@ function drawChart(){
     })
     .catch(function(){ $("cpx").textContent = "feed error"; });
 }
+function agreeBar(r){
+  var st = state.st || {};
+  var tot = (st.config && st.config.strategies) ? st.config.strategies.length : 10;
+  var n = r.agree || 0;
+  var col = r.dir === "long" ? "var(--up)" : (r.dir === "short" ? "var(--dn)" : "var(--dim)");
+  var cells = "";
+  for(var i=0;i<tot;i++) cells += '<i'+(i<n?' style="background:'+col+'"':'')+'></i>';
+  return '<div class="ag" style="color:'+col+'"><div class="agb">'+cells+'</div><b>'+n+'/'+tot+'</b></div>';
+}
+
 function render(){
   var st = state.st; if(!st) return;
   var eq = st.equity_now!=null ? st.equity_now : st.equity;
@@ -151,6 +161,7 @@ function render(){
         '<div class="pos-t"><span class="side '+p.dir+'">'+p.dir.toUpperCase()+'</span>'+
         '<span class="psym">'+p.sym.replace("USDT","")+'</span>'+
         '<span class="rg">'+p.regime+'</span>'+
+        (p.agree!=null ? '<span class="cagree">'+p.agree+'/'+((st.config&&st.config.strategies)?st.config.strategies.length:10)+'</span>' : '')+
         '<span class="ppnl '+cls(pnl)+'">'+fmtU(pnl)+'</span></div>'+
         '<div class="lv">'+
         '<div><span>ENTRY</span><b>'+fmtP(p.entry)+'</b></div>'+
@@ -183,8 +194,10 @@ function render(){
   if(pr){
     pr.innerHTML = (st.scan||[]).slice(0,14).map(function(r){
       var a = r.alpha;
+      var dn = r.dir === "long" ? "up" : (r.dir === "short" ? "dn" : "dim");
+      var lbl = r.agree!=null ? ((r.dir==="long"?"+":(r.dir==="short"?"-":""))+r.agree) : ((a>0?"+":"")+a.toFixed(0));
       return '<div class="pchip'+(state.sel===r.sym?' on':'')+'" data-sym="'+r.sym+'">'+
-        r.sym.replace("USDT","")+'<span class="pc '+(a>0?"up":"dn")+'">'+(a>0?"+":"")+a.toFixed(0)+'</span></div>';
+        r.sym.replace("USDT","")+'<span class="pc '+dn+'">'+lbl+'</span></div>';
     }).join("");
   }
 
@@ -199,8 +212,7 @@ function render(){
     return '<div class="sr'+(state.sel===r.sym?' on':'')+'" data-sym="'+r.sym+'">'+
       '<div><div class="ssym">'+r.sym.replace("USDT","")+'</div>'+
       '<div class="ssub">'+r.regime+' \u00b7 '+fmtP(r.price)+'</div></div>'+
-      '<div class="ab"><i style="'+(a>0?'left:0;':'right:0;')+'width:'+w+'%;background:'+col+'"></i>'+
-      '<b style="color:'+col+'">'+(a>0?"+":"")+a.toFixed(1)+'</b></div>'+
+      agreeBar(r)+
       '<div class="num '+(r.chg24>0?"up":(r.chg24<0?"dn":"dim"))+'" style="text-align:right;font-size:10px">'+
       (r.chg24>0?"+":"")+r.chg24.toFixed(2)+'%</div>'+
       '<div class="num dim2" style="text-align:right;font-size:9px">'+r.atr_pct.toFixed(2)+'</div></div>';
