@@ -68,7 +68,7 @@
    "risk": 1.3420594655489195,
    "sl": 85.61794053445108,
    "tp": 90.18094271731741,
-   "alpha": -2.7,
+   "alpha": -18.5,
    "regime": "TREND",
    "agree": 6,
    "quorum": 5,
@@ -83,9 +83,9 @@
    },
    "opened_at": "2026-12-28T15:30:00+00:00",
    "be": false,
-   "mark": 86.7,
-   "r": -0.194,
-   "upnl": -2.03
+   "mark": 87.69,
+   "r": 0.544,
+   "upnl": 5.69
   }
  ],
  "closed": [
@@ -3957,73 +3957,208 @@
   {
    "t": 1798478100,
    "e": 1046.03
+  },
+  {
+   "t": 1798479000,
+   "e": 1046.03
+  },
+  {
+   "t": 1798479900,
+   "e": 1046.03
+  },
+  {
+   "t": 1798480800,
+   "e": 1046.03
+  },
+  {
+   "t": 1798481700,
+   "e": 1046.03
+  },
+  {
+   "t": 1798482600,
+   "e": 1046.03
+  },
+  {
+   "t": 1798483500,
+   "e": 1046.03
+  },
+  {
+   "t": 1798484400,
+   "e": 1046.03
+  },
+  {
+   "t": 1798485300,
+   "e": 1046.03
+  },
+  {
+   "t": 1798486200,
+   "e": 1046.03
+  },
+  {
+   "t": 1798487100,
+   "e": 1046.03
+  },
+  {
+   "t": 1798488000,
+   "e": 1046.03
+  },
+  {
+   "t": 1798488900,
+   "e": 1046.03
+  },
+  {
+   "t": 1798489800,
+   "e": 1046.03
+  },
+  {
+   "t": 1798490700,
+   "e": 1046.03
+  },
+  {
+   "t": 1798491600,
+   "e": 1046.03
+  },
+  {
+   "t": 1798492500,
+   "e": 1046.03
+  },
+  {
+   "t": 1798493400,
+   "e": 1046.03
+  },
+  {
+   "t": 1798494300,
+   "e": 1046.03
+  },
+  {
+   "t": 1798495200,
+   "e": 1046.03
+  },
+  {
+   "t": 1798496100,
+   "e": 1046.03
+  },
+  {
+   "t": 1798497000,
+   "e": 1046.03
+  },
+  {
+   "t": 1798497900,
+   "e": 1046.03
+  },
+  {
+   "t": 1798498800,
+   "e": 1046.03
+  },
+  {
+   "t": 1798499700,
+   "e": 1046.03
+  },
+  {
+   "t": 1798500600,
+   "e": 1046.03
+  },
+  {
+   "t": 1798501500,
+   "e": 1046.03
+  },
+  {
+   "t": 1798502400,
+   "e": 1046.03
+  },
+  {
+   "t": 1798503300,
+   "e": 1046.03
+  },
+  {
+   "t": 1798504200,
+   "e": 1046.03
+  },
+  {
+   "t": 1798505100,
+   "e": 1046.03
+  },
+  {
+   "t": 1798506000,
+   "e": 1046.03
   }
  ],
- "last_bar": 1798478100,
- "day": "2026-12-28",
- "day_start_equity": 1023.5,
+ "last_bar": 1798506000,
+ "day": "2026-12-29",
+ "day_start_equity": 1046.03,
  "halted": false,
- "runs": 20,
+ "runs": 21,
  "scan": [
   {
    "sym": "AAVEUSDT",
-   "price": 92.06,
-   "alpha": -27.9,
-   "regime": "NOISE",
-   "hurst": 0.539,
-   "z": 0.4,
-   "buyr": 0.2864,
-   "atr_pct": 0.587,
-   "chg24": -3.23,
-   "qv": 5548222.77901,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "flow": -1,
-    "ema": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 10.3,
-    "zscore": -15.9,
-    "flow": -89.7,
-    "efficiency": -4.9
-   }
-  },
-  {
-   "sym": "CATIUSDT",
-   "price": 0.04724,
-   "alpha": -24.8,
+   "price": 97.01,
+   "alpha": 47.1,
    "regime": "TREND",
-   "hurst": 0.569,
-   "z": -0.49,
-   "buyr": 0.4755,
-   "atr_pct": 2.456,
-   "chg24": 5.21,
-   "qv": 5182502.192857,
-   "agree": 1,
-   "dir": "short",
+   "hurst": 0.566,
+   "z": 2.04,
+   "buyr": 0.5682,
+   "atr_pct": 0.887,
+   "chg24": 2.6,
+   "qv": 6663441.32424,
+   "agree": 6,
+   "dir": "long",
    "votes": {
-    "ema": -1
+    "kalman": 1,
+    "zrev": -1,
+    "flow": 1,
+    "eff": 1,
+    "ema": 1,
+    "rsi": -1,
+    "macd": 1,
+    "vwap": 1
    },
    "parts": {
-    "kalman": -43.7,
-    "zscore": 19.7,
-    "flow": -10.3,
-    "efficiency": -33.4
+    "kalman": 84.9,
+    "zscore": -81.6,
+    "flow": 28.6,
+    "efficiency": 67.7
    }
   },
   {
-   "sym": "ZROUSDT",
-   "price": 0.558,
-   "alpha": 24.6,
-   "regime": "NOISE",
-   "hurst": 0.474,
-   "z": -0.39,
-   "buyr": 0.7356,
-   "atr_pct": 1.011,
-   "chg24": -9.42,
-   "qv": 9798157.90375,
+   "sym": "HYPEUSDT",
+   "price": 69.36,
+   "alpha": 45.7,
+   "regime": "TREND",
+   "hurst": 0.574,
+   "z": 2.16,
+   "buyr": 0.6103,
+   "atr_pct": 0.448,
+   "chg24": -0.26,
+   "qv": 17644272.47287,
+   "agree": 6,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "zrev": -1,
+    "flow": 1,
+    "eff": 1,
+    "ema": 1,
+    "macd": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 77.7,
+    "zscore": -86.5,
+    "flow": 46.3,
+    "efficiency": 52.7
+   }
+  },
+  {
+   "sym": "BELUSDT",
+   "price": 0.08,
+   "alpha": 32.5,
+   "regime": "MEANREV",
+   "hurst": 0.416,
+   "z": 0.09,
+   "buyr": 0.698,
+   "atr_pct": 1.705,
+   "chg24": -6.54,
+   "qv": 5572922.4387,
    "agree": 0,
    "dir": null,
    "votes": {
@@ -4031,102 +4166,59 @@
     "vwap": -1
    },
    "parts": {
-    "kalman": -32.9,
-    "zscore": 15.7,
-    "flow": 98.9,
-    "efficiency": -6.3
+    "kalman": 45.7,
+    "zscore": -3.6,
+    "flow": 83.2,
+    "efficiency": 14.2
    }
   },
   {
-   "sym": "UNIUSDT",
-   "price": 4.452,
-   "alpha": -21.7,
-   "regime": "TREND",
-   "hurst": 0.571,
-   "z": 0.1,
-   "buyr": 0.474,
-   "atr_pct": 0.635,
-   "chg24": -2.94,
-   "qv": 14391771.1808,
-   "agree": 1,
-   "dir": "short",
-   "votes": {
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -50.3,
-    "zscore": -4.0,
-    "flow": -10.9,
-    "efficiency": -1.7
-   }
-  },
-  {
-   "sym": "SOLUSDT",
-   "price": 59.23,
-   "alpha": 19.3,
+   "sym": "KORUBUSDT",
+   "price": 6.09,
+   "alpha": -29.1,
    "regime": "NOISE",
-   "hurst": 0.496,
-   "z": 1.53,
-   "buyr": 0.5976,
-   "atr_pct": 0.475,
-   "chg24": -2.25,
-   "qv": 119746089.09574,
-   "agree": 4,
-   "dir": "long",
-   "votes": {
-    "kalman": 1,
-    "flow": 1,
-    "ema": 1,
-    "macd": 1
-   },
-   "parts": {
-    "kalman": 72.3,
-    "zscore": -61.2,
-    "flow": 41.0,
-    "efficiency": 11.6
-   }
-  },
-  {
-   "sym": "AVAXUSDT",
-   "price": 5.562,
-   "alpha": 17.9,
-   "regime": "NOISE",
-   "hurst": 0.539,
-   "z": -0.64,
-   "buyr": 0.6059,
-   "atr_pct": 0.466,
-   "chg24": -3.62,
-   "qv": 5485534.9222,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "flow": 1,
-    "ema": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 9.2,
-    "zscore": 25.7,
-    "flow": 44.5,
-    "efficiency": -6.8
-   }
-  },
-  {
-   "sym": "HOMEUSDT",
-   "price": 0.01373,
-   "alpha": 17.8,
-   "regime": "NOISE",
-   "hurst": 0.508,
-   "z": 2.17,
-   "buyr": 0.4835,
-   "atr_pct": 3.293,
-   "chg24": 71.07,
-   "qv": 37316116.2134,
+   "hurst": 0.535,
+   "z": -2.82,
+   "buyr": 0.3618,
+   "atr_pct": 1.466,
+   "chg24": -5.73,
+   "qv": 5274917.8843,
    "agree": 7,
+   "dir": "short",
+   "votes": {
+    "kalman": -1,
+    "zrev": 1,
+    "flow": -1,
+    "eff": -1,
+    "ema": -1,
+    "boll": -1,
+    "donch": -1,
+    "vwap": -1
+   },
+   "parts": {
+    "kalman": -100.0,
+    "zscore": 100.0,
+    "flow": -58.0,
+    "efficiency": -45.9
+   }
+  },
+  {
+   "sym": "ALGOUSDT",
+   "price": 0.1088,
+   "alpha": 26.2,
+   "regime": "NOISE",
+   "hurst": 0.518,
+   "z": 2.37,
+   "buyr": 0.5713,
+   "atr_pct": 0.722,
+   "chg24": 6.05,
+   "qv": 5006629.2013,
+   "agree": 8,
    "dir": "long",
    "votes": {
     "kalman": 1,
     "zrev": -1,
+    "flow": 1,
     "eff": 1,
     "ema": 1,
     "rsi": -1,
@@ -4137,635 +4229,696 @@
    },
    "parts": {
     "kalman": 100.0,
-    "zscore": -86.7,
-    "flow": -6.9,
-    "efficiency": 90.3
+    "zscore": -94.7,
+    "flow": 29.9,
+    "efficiency": 79.4
    }
   },
   {
-   "sym": "XAUTUSDT",
-   "price": 3578.55,
-   "alpha": 17.4,
-   "regime": "MEANREV",
-   "hurst": 0.388,
-   "z": -0.57,
-   "buyr": 0.5666,
-   "atr_pct": 0.169,
-   "chg24": -1.38,
-   "qv": 8766237.387424,
-   "agree": 0,
-   "dir": null,
-   "votes": {
-    "flow": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 3.0,
-    "zscore": 22.7,
-    "flow": 28.0,
-    "efficiency": 16.0
-   }
-  },
-  {
-   "sym": "STRKUSDT",
-   "price": 0.05456,
-   "alpha": 16.2,
-   "regime": "MEANREV",
-   "hurst": 0.393,
-   "z": -1.79,
-   "buyr": 0.5069,
-   "atr_pct": 0.949,
-   "chg24": -10.94,
-   "qv": 14065793.7923746,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "macd": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -33.5,
-    "zscore": 71.6,
-    "flow": 2.9,
-    "efficiency": -7.4
-   }
-  },
-  {
-   "sym": "DOGEUSDT",
-   "price": 0.04729,
-   "alpha": 15.1,
+   "sym": "TRUMPUSDT",
+   "price": 0.776,
+   "alpha": 26.1,
    "regime": "NOISE",
-   "hurst": 0.47,
-   "z": 1.28,
-   "buyr": 0.5849,
-   "atr_pct": 0.48,
-   "chg24": -2.77,
-   "qv": 21745140.59672,
-   "agree": 2,
+   "hurst": 0.531,
+   "z": 1.62,
+   "buyr": 0.5619,
+   "atr_pct": 0.966,
+   "chg24": 5.15,
+   "qv": 5552785.06672,
+   "agree": 6,
    "dir": "long",
    "votes": {
     "kalman": 1,
     "flow": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 56.6,
-    "zscore": -51.2,
-    "flow": 35.6,
-    "efficiency": 4.2
-   }
-  },
-  {
-   "sym": "NVDABUSDT",
-   "price": 140.29,
-   "alpha": -14.8,
-   "regime": "TREND",
-   "hurst": 0.563,
-   "z": 1.28,
-   "buyr": 0.436,
-   "atr_pct": 0.483,
-   "chg24": -1.23,
-   "qv": 23118447.32962,
-   "agree": 3,
-   "dir": "long",
-   "votes": {
-    "flow": -1,
+    "eff": 1,
     "ema": 1,
     "macd": 1,
     "vwap": 1
    },
    "parts": {
-    "kalman": -24.4,
-    "zscore": -51.2,
-    "flow": -26.9,
-    "efficiency": 27.7
-   }
-  },
-  {
-   "sym": "SPCXBUSDT",
-   "price": 154.42,
-   "alpha": 14.6,
-   "regime": "TREND",
-   "hurst": 0.556,
-   "z": 0.37,
-   "buyr": 0.5734,
-   "atr_pct": 0.561,
-   "chg24": -0.67,
-   "qv": 5822204.81819,
-   "agree": 3,
-   "dir": "long",
-   "votes": {
-    "flow": 1,
-    "ema": 1,
-    "macd": 1
-   },
-   "parts": {
-    "kalman": 25.8,
-    "zscore": -14.8,
-    "flow": 30.8,
-    "efficiency": -8.7
-   }
-  },
-  {
-   "sym": "LINKUSDT",
-   "price": 7.473,
-   "alpha": 13.8,
-   "regime": "NOISE",
-   "hurst": 0.485,
-   "z": 0.08,
-   "buyr": 0.5742,
-   "atr_pct": 0.515,
-   "chg24": -4.9,
-   "qv": 7587065.54228,
-   "agree": 0,
-   "dir": null,
-   "votes": {
-    "flow": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 19.7,
-    "zscore": -3.4,
-    "flow": 31.2,
-    "efficiency": 7.6
-   }
-  },
-  {
-   "sym": "BANKUSDT",
-   "price": 0.0172,
-   "alpha": -13.6,
-   "regime": "MEANREV",
-   "hurst": 0.46,
-   "z": -0.76,
-   "buyr": 0.4586,
-   "atr_pct": 4.111,
-   "chg24": 30.3,
-   "qv": 8613402.17557,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "kalman": -1,
-    "boll": -1,
-    "vwap": 1
-   },
-   "parts": {
-    "kalman": -100.0,
-    "zscore": 30.4,
-    "flow": -17.4,
-    "efficiency": -18.5
-   }
-  },
-  {
-   "sym": "ADAUSDT",
-   "price": 0.1226,
-   "alpha": 13.3,
-   "regime": "MEANREV",
-   "hurst": 0.452,
-   "z": -0.6,
-   "buyr": 0.5284,
-   "atr_pct": 0.559,
-   "chg24": -2.62,
-   "qv": 11634924.10038,
-   "agree": 1,
-   "dir": "short",
-   "votes": {
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 20.5,
-    "zscore": 24.1,
-    "flow": 11.9,
-    "efficiency": -5.5
-   }
-  },
-  {
-   "sym": "XRPUSDT",
-   "price": 0.7615,
-   "alpha": 12.9,
-   "regime": "NOISE",
-   "hurst": 0.477,
-   "z": -0.95,
-   "buyr": 0.5409,
-   "atr_pct": 0.481,
-   "chg24": -5.01,
-   "qv": 74831108.33341,
-   "agree": 1,
-   "dir": "short",
-   "votes": {
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 22.3,
-    "zscore": 37.8,
-    "flow": 17.2,
-    "efficiency": -14.9
-   }
-  },
-  {
-   "sym": "HYPEUSDT",
-   "price": 68.75,
-   "alpha": 12.8,
-   "regime": "NOISE",
-   "hurst": 0.504,
-   "z": 0.88,
-   "buyr": 0.5648,
-   "atr_pct": 0.468,
-   "chg24": -1.32,
-   "qv": 19782889.9018,
-   "agree": 3,
-   "dir": "long",
-   "votes": {
-    "flow": 1,
-    "ema": 1,
-    "macd": 1
-   },
-   "parts": {
-    "kalman": 46.1,
-    "zscore": -35.3,
-    "flow": 27.2,
-    "efficiency": 4.8
-   }
-  },
-  {
-   "sym": "ENAUSDT",
-   "price": 0.1219,
-   "alpha": -12.7,
-   "regime": "NOISE",
-   "hurst": 0.496,
-   "z": 0.08,
-   "buyr": 0.4373,
-   "atr_pct": 0.727,
-   "chg24": -7.02,
-   "qv": 22638137.930118,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "flow": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -20.2,
-    "zscore": -3.0,
-    "flow": -26.3,
-    "efficiency": -3.0
-   }
-  },
-  {
-   "sym": "ETHUSDT",
-   "price": 1547.74,
-   "alpha": 11.6,
-   "regime": "NOISE",
-   "hurst": 0.51,
-   "z": 1.71,
-   "buyr": 0.5762,
-   "atr_pct": 0.446,
-   "chg24": -3.13,
-   "qv": 415075834.479859,
-   "agree": 3,
-   "dir": "long",
-   "votes": {
-    "flow": 1,
-    "ema": 1,
-    "macd": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 49.1,
-    "zscore": -68.4,
-    "flow": 32.0,
-    "efficiency": 15.2
-   }
-  },
-  {
-   "sym": "ZECUSDT",
-   "price": 796.1,
-   "alpha": 11.5,
-   "regime": "NOISE",
-   "hurst": 0.475,
-   "z": 1.85,
-   "buyr": 0.557,
-   "atr_pct": 0.681,
-   "chg24": -1.82,
-   "qv": 102961025.5116,
-   "agree": 2,
-   "dir": "long",
-   "votes": {
-    "flow": 1,
-    "macd": 1
-   },
-   "parts": {
-    "kalman": 51.9,
-    "zscore": -74.2,
-    "flow": 23.9,
-    "efficiency": 34.1
-   }
-  },
-  {
-   "sym": "SOXSBUSDT",
-   "price": 38.13,
-   "alpha": -10.7,
-   "regime": "TREND",
-   "hurst": 0.543,
-   "z": -1.18,
-   "buyr": 0.4414,
-   "atr_pct": 1.362,
-   "chg24": 1.9,
-   "qv": 6752133.8068,
-   "agree": 4,
-   "dir": "short",
-   "votes": {
-    "flow": -1,
-    "ema": -1,
-    "macd": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 0.4,
-    "zscore": 47.3,
-    "flow": -24.6,
-    "efficiency": -32.6
-   }
-  },
-  {
-   "sym": "PUMPUSDT",
-   "price": 0.003164,
-   "alpha": -8.8,
-   "regime": "TREND",
-   "hurst": 0.567,
-   "z": 0.94,
-   "buyr": 0.5113,
-   "atr_pct": 0.772,
-   "chg24": -5.61,
-   "qv": 23027214.426919,
-   "agree": 0,
-   "dir": null,
-   "votes": {
-    "macd": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -40.4,
-    "zscore": -37.7,
-    "flow": 4.7,
-    "efficiency": 30.5
-   }
-  },
-  {
-   "sym": "FFUSDT",
-   "price": 0.03175,
-   "alpha": -7.9,
-   "regime": "NOISE",
-   "hurst": 0.518,
-   "z": -1.74,
-   "buyr": 0.4243,
-   "atr_pct": 1.026,
-   "chg24": -20.23,
-   "qv": 6213028.06736,
-   "agree": 5,
-   "dir": "short",
-   "votes": {
-    "flow": -1,
-    "eff": -1,
-    "ema": -1,
-    "macd": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -13.3,
-    "zscore": 69.6,
-    "flow": -31.8,
-    "efficiency": -41.2
-   }
-  },
-  {
-   "sym": "NEARUSDT",
-   "price": 2.128,
-   "alpha": -7.8,
-   "regime": "TREND",
-   "hurst": 0.575,
-   "z": 0.38,
-   "buyr": 0.4853,
-   "atr_pct": 0.661,
-   "chg24": -3.36,
-   "qv": 31949378.1937,
-   "agree": 0,
-   "dir": null,
-   "votes": {
-    "macd": 1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -15.2,
-    "zscore": -15.2,
-    "flow": -6.2,
-    "efficiency": 3.4
-   }
-  },
-  {
-   "sym": "BNBUSDT",
-   "price": 459.5,
-   "alpha": -5.1,
-   "regime": "NOISE",
-   "hurst": 0.502,
-   "z": 1.4,
-   "buyr": 0.4548,
-   "atr_pct": 0.348,
-   "chg24": -2.15,
-   "qv": 33399661.9579,
-   "agree": 2,
-   "dir": "long",
-   "votes": {
-    "ema": 1,
-    "macd": 1
-   },
-   "parts": {
-    "kalman": 32.6,
-    "zscore": -56.0,
-    "flow": -19.0,
-    "efficiency": 15.6
+    "kalman": 100.0,
+    "zscore": -64.8,
+    "flow": 26.0,
+    "efficiency": 56.8
    }
   },
   {
    "sym": "WLDUSDT",
-   "price": 0.2412,
-   "alpha": 5.1,
-   "regime": "NOISE",
-   "hurst": 0.485,
-   "z": 0.11,
-   "buyr": 0.5308,
-   "atr_pct": 0.631,
-   "chg24": -5.0,
-   "qv": 5927752.05529,
-   "agree": 3,
-   "dir": "short",
+   "price": 0.2461,
+   "alpha": 24.5,
+   "regime": "TREND",
+   "hurst": 0.54,
+   "z": 1.85,
+   "buyr": 0.4963,
+   "atr_pct": 0.699,
+   "chg24": -0.04,
+   "qv": 5475678.7552,
+   "agree": 5,
+   "dir": "long",
    "votes": {
-    "ema": -1,
-    "macd": -1,
-    "vwap": -1
+    "kalman": 1,
+    "eff": 1,
+    "ema": 1,
+    "macd": 1,
+    "vwap": 1
    },
    "parts": {
-    "kalman": 3.4,
-    "zscore": -4.2,
-    "flow": 12.9,
-    "efficiency": 8.4
+    "kalman": 60.1,
+    "zscore": -74.1,
+    "flow": -1.6,
+    "efficiency": 45.1
    }
   },
   {
-   "sym": "ANTBUSDT",
-   "price": 154.66,
-   "alpha": 4.3,
-   "regime": "MEANREV",
-   "hurst": 0.457,
-   "z": -0.32,
-   "buyr": 0.5534,
-   "atr_pct": 1.083,
-   "chg24": -1.64,
-   "qv": 10093260.26093,
-   "agree": 0,
-   "dir": null,
+   "sym": "UNIUSDT",
+   "price": 4.643,
+   "alpha": 20.8,
+   "regime": "NOISE",
+   "hurst": 0.518,
+   "z": 2.17,
+   "buyr": 0.5732,
+   "atr_pct": 0.914,
+   "chg24": 1.24,
+   "qv": 14787102.14782,
+   "agree": 6,
+   "dir": "long",
    "votes": {
+    "kalman": 1,
+    "zrev": -1,
     "flow": 1,
-    "vwap": -1
+    "eff": 1,
+    "ema": 1,
+    "macd": 1,
+    "vwap": 1
    },
    "parts": {
-    "kalman": -36.4,
-    "zscore": 12.6,
-    "flow": 22.4,
-    "efficiency": -5.4
-   }
-  },
-  {
-   "sym": "PAXGUSDT",
-   "price": 3571.13,
-   "alpha": -3.9,
-   "regime": "MEANREV",
-   "hurst": 0.383,
-   "z": -0.87,
-   "buyr": 0.373,
-   "atr_pct": 0.17,
-   "chg24": -1.31,
-   "qv": 8533439.676271,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "flow": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 5.3,
-    "zscore": 35.0,
-    "flow": -53.4,
-    "efficiency": 8.2
-   }
-  },
-  {
-   "sym": "LTCUSDT",
-   "price": 39.75,
-   "alpha": -3.8,
-   "regime": "NOISE",
-   "hurst": 0.531,
-   "z": -1.77,
-   "buyr": 0.4517,
-   "atr_pct": 0.73,
-   "chg24": -6.62,
-   "qv": 14339642.12124,
-   "agree": 3,
-   "dir": "short",
-   "votes": {
-    "ema": -1,
-    "macd": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": -20.0,
-    "zscore": 70.8,
-    "flow": -20.3,
-    "efficiency": -27.8
-   }
-  },
-  {
-   "sym": "PEPEUSDT",
-   "price": 3.71e-06,
-   "alpha": 3.6,
-   "regime": "MEANREV",
-   "hurst": 0.359,
-   "z": -0.65,
-   "buyr": 0.4659,
-   "atr_pct": 0.789,
-   "chg24": -2.62,
-   "qv": 11518636.70800876,
-   "agree": 1,
-   "dir": "short",
-   "votes": {
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 11.9,
-    "zscore": 26.1,
-    "flow": -14.3,
-    "efficiency": -15.7
-   }
-  },
-  {
-   "sym": "SUIUSDT",
-   "price": 0.548,
-   "alpha": -3.5,
-   "regime": "NOISE",
-   "hurst": 0.499,
-   "z": -0.01,
-   "buyr": 0.4308,
-   "atr_pct": 0.56,
-   "chg24": -4.45,
-   "qv": 11794405.45813,
-   "agree": 2,
-   "dir": "short",
-   "votes": {
-    "flow": -1,
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 26.7,
-    "zscore": 0.3,
-    "flow": -29.1,
-    "efficiency": -0.4
+    "kalman": 90.7,
+    "zscore": -86.8,
+    "flow": 30.8,
+    "efficiency": 44.6
    }
   },
   {
    "sym": "SNDKBUSDT",
-   "price": 86.7,
-   "alpha": -2.7,
+   "price": 87.69,
+   "alpha": -18.5,
    "regime": "NOISE",
-   "hurst": 0.531,
-   "z": 1.37,
-   "buyr": 0.4821,
-   "atr_pct": 1.115,
-   "chg24": -1.11,
-   "qv": 14083487.5182,
-   "agree": 3,
+   "hurst": 0.519,
+   "z": 0.67,
+   "buyr": 0.4499,
+   "atr_pct": 0.388,
+   "chg24": 0.01,
+   "qv": 15148108.0502,
+   "agree": 1,
    "dir": "long",
    "votes": {
-    "ema": 1,
-    "macd": 1,
     "vwap": 1
    },
    "parts": {
-    "kalman": 14.4,
-    "zscore": -54.7,
-    "flow": -7.5,
-    "efficiency": 32.8
+    "kalman": -39.6,
+    "zscore": -26.7,
+    "flow": -21.1,
+    "efficiency": -4.3
+   }
+  },
+  {
+   "sym": "SOLUSDT",
+   "price": 60.09,
+   "alpha": 18.5,
+   "regime": "NOISE",
+   "hurst": 0.475,
+   "z": 1.9,
+   "buyr": 0.5545,
+   "atr_pct": 0.46,
+   "chg24": 0.22,
+   "qv": 111300336.15361,
+   "agree": 3,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "flow": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 88.7,
+    "zscore": -75.9,
+    "flow": 22.9,
+    "efficiency": 36.3
+   }
+  },
+  {
+   "sym": "ZROUSDT",
+   "price": 0.559,
+   "alpha": -18.1,
+   "regime": "MEANREV",
+   "hurst": 0.449,
+   "z": 0.65,
+   "buyr": 0.3348,
+   "atr_pct": 0.856,
+   "chg24": -2.95,
+   "qv": 6012310.24854,
+   "agree": 2,
+   "dir": "short",
+   "votes": {
+    "kalman": 1,
+    "flow": -1,
+    "macd": -1
+   },
+   "parts": {
+    "kalman": 56.2,
+    "zscore": -25.8,
+    "flow": -69.4,
+    "efficiency": 16.0
+   }
+  },
+  {
+   "sym": "SOXLBUSDT",
+   "price": 39.52,
+   "alpha": -18.0,
+   "regime": "NOISE",
+   "hurst": 0.466,
+   "z": 0.6,
+   "buyr": 0.476,
+   "atr_pct": 0.734,
+   "chg24": 5.0,
+   "qv": 54725585.85584,
+   "agree": 0,
+   "dir": null,
+   "votes": {
+    "kalman": -1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": -59.3,
+    "zscore": -23.9,
+    "flow": -10.1,
+    "efficiency": 0.6
+   }
+  },
+  {
+   "sym": "SOXSBUSDT",
+   "price": 36.74,
+   "alpha": 17.1,
+   "regime": "MEANREV",
+   "hurst": 0.451,
+   "z": -0.12,
+   "buyr": 0.4855,
+   "atr_pct": 0.688,
+   "chg24": -3.37,
+   "qv": 7194997.94,
+   "agree": 0,
+   "dir": null,
+   "votes": {
+    "kalman": 1,
+    "vwap": -1
+   },
+   "parts": {
+    "kalman": 100.0,
+    "zscore": 4.9,
+    "flow": -6.1,
+    "efficiency": 19.3
+   }
+  },
+  {
+   "sym": "XRPUSDT",
+   "price": 0.7715,
+   "alpha": 16.3,
+   "regime": "NOISE",
+   "hurst": 0.54,
+   "z": 1.42,
+   "buyr": 0.5736,
+   "atr_pct": 0.421,
+   "chg24": -2.43,
+   "qv": 72400501.85455,
+   "agree": 4,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "flow": 1,
+    "ema": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 57.1,
+    "zscore": -56.9,
+    "flow": 30.9,
+    "efficiency": 28.0
+   }
+  },
+  {
+   "sym": "NVDABUSDT",
+   "price": 141.94,
+   "alpha": -15.6,
+   "regime": "NOISE",
+   "hurst": 0.5,
+   "z": 0.67,
+   "buyr": 0.4053,
+   "atr_pct": 0.221,
+   "chg24": 0.59,
+   "qv": 24842578.72118,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "flow": -1,
+    "ema": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": -8.2,
+    "zscore": -26.6,
+    "flow": -39.8,
+    "efficiency": 12.4
    }
   },
   {
    "sym": "BTCUSDT",
-   "price": 48656.02,
-   "alpha": 1.8,
+   "price": 49164.32,
+   "alpha": 15.5,
    "regime": "NOISE",
-   "hurst": 0.491,
-   "z": 1.1,
-   "buyr": 0.4978,
-   "atr_pct": 0.437,
+   "hurst": 0.513,
+   "z": 2.3,
+   "buyr": 0.5228,
+   "atr_pct": 0.411,
+   "chg24": -0.3,
+   "qv": 1029827045.0614496,
+   "agree": 6,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "zrev": -1,
+    "eff": 1,
+    "ema": 1,
+    "macd": 1,
+    "boll": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 100.0,
+    "zscore": -91.8,
+    "flow": 9.6,
+    "efficiency": 44.0
+   }
+  },
+  {
+   "sym": "ETHUSDT",
+   "price": 1580.33,
+   "alpha": 15.0,
+   "regime": "NOISE",
+   "hurst": 0.496,
+   "z": 2.01,
+   "buyr": 0.5018,
+   "atr_pct": 0.475,
+   "chg24": -0.01,
+   "qv": 411831830.556546,
+   "agree": 6,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "zrev": -1,
+    "eff": 1,
+    "ema": 1,
+    "macd": 1,
+    "donch": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 100.0,
+    "zscore": -80.5,
+    "flow": 0.8,
+    "efficiency": 47.4
+   }
+  },
+  {
+   "sym": "FFUSDT",
+   "price": 0.03127,
+   "alpha": 13.6,
+   "regime": "NOISE",
+   "hurst": 0.536,
+   "z": 1.03,
+   "buyr": 0.4634,
+   "atr_pct": 1.62,
+   "chg24": -12.32,
+   "qv": 5993115.390182,
+   "agree": 0,
+   "dir": null,
+   "votes": {
+    "kalman": 1,
+    "vwap": -1
+   },
+   "parts": {
+    "kalman": 100.0,
+    "zscore": -41.2,
+    "flow": -15.4,
+    "efficiency": 32.5
+   }
+  },
+  {
+   "sym": "STRKUSDT",
+   "price": 0.05539,
+   "alpha": 13.1,
+   "regime": "NOISE",
+   "hurst": 0.538,
+   "z": 2.35,
+   "buyr": 0.495,
+   "atr_pct": 0.99,
+   "chg24": -3.9,
+   "qv": 13075144.3073284,
+   "agree": 6,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "zrev": -1,
+    "eff": 1,
+    "ema": 1,
+    "macd": 1,
+    "boll": 1,
+    "donch": 1
+   },
+   "parts": {
+    "kalman": 100.0,
+    "zscore": -94.2,
+    "flow": -2.1,
+    "efficiency": 54.2
+   }
+  },
+  {
+   "sym": "SUIUSDT",
+   "price": 0.5546,
+   "alpha": 10.4,
+   "regime": "NOISE",
+   "hurst": 0.462,
+   "z": 1.72,
+   "buyr": 0.5614,
+   "atr_pct": 0.562,
+   "chg24": -2.03,
+   "qv": 11783581.58898,
+   "agree": 3,
+   "dir": "long",
+   "votes": {
+    "flow": 1,
+    "macd": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 38.1,
+    "zscore": -68.7,
+    "flow": 25.8,
+    "efficiency": 36.2
+   }
+  },
+  {
+   "sym": "MSTRBUSDT",
+   "price": 64.41,
+   "alpha": 10.4,
+   "regime": "NOISE",
+   "hurst": 0.471,
+   "z": 1.63,
+   "buyr": 0.5005,
+   "atr_pct": 0.49,
+   "chg24": -1.81,
+   "qv": 6782773.78325,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 77.1,
+    "zscore": -65.2,
+    "flow": 0.2,
+    "efficiency": 32.4
+   }
+  },
+  {
+   "sym": "HOMEUSDT",
+   "price": 0.01374,
+   "alpha": -9.4,
+   "regime": "NOISE",
+   "hurst": 0.488,
+   "z": -0.5,
+   "buyr": 0.4896,
+   "atr_pct": 3.02,
+   "chg24": 47.74,
+   "qv": 65824084.8078,
+   "agree": 0,
+   "dir": null,
+   "votes": {
+    "kalman": -1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": -64.2,
+    "zscore": 20.1,
+    "flow": -4.4,
+    "efficiency": 11.9
+   }
+  },
+  {
+   "sym": "ANTBUSDT",
+   "price": 154.76,
+   "alpha": -8.7,
+   "regime": "MEANREV",
+   "hurst": 0.406,
+   "z": 0.32,
+   "buyr": 0.5165,
+   "atr_pct": 0.227,
+   "chg24": -1.61,
+   "qv": 9907272.16546,
+   "agree": 0,
+   "dir": null,
+   "votes": {},
+   "parts": {
+    "kalman": -50.5,
+    "zscore": -12.6,
+    "flow": 6.9,
+    "efficiency": 6.8
+   }
+  },
+  {
+   "sym": "PUMPUSDT",
+   "price": 0.003508,
+   "alpha": 8.7,
+   "regime": "TREND",
+   "hurst": 0.557,
+   "z": 1.11,
+   "buyr": 0.4908,
+   "atr_pct": 1.678,
+   "chg24": 6.13,
+   "qv": 19867654.575394,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "ema": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 29.2,
+    "zscore": -44.5,
+    "flow": -3.9,
+    "efficiency": 16.1
+   }
+  },
+  {
+   "sym": "PEPEUSDT",
+   "price": 3.75e-06,
+   "alpha": -7.7,
+   "regime": "MEANREV",
+   "hurst": 0.397,
+   "z": 1.5,
+   "buyr": 0.5081,
+   "atr_pct": 0.61,
+   "chg24": -0.53,
+   "qv": 10479807.71942358,
+   "agree": 1,
+   "dir": "long",
+   "votes": {
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 44.2,
+    "zscore": -60.0,
+    "flow": 3.4,
+    "efficiency": 21.2
+   }
+  },
+  {
+   "sym": "BANKUSDT",
+   "price": 0.0185,
+   "alpha": 7.4,
+   "regime": "NOISE",
+   "hurst": 0.482,
+   "z": 0.28,
+   "buyr": 0.5309,
+   "atr_pct": 3.05,
+   "chg24": 37.04,
+   "qv": 13567805.4885,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "eff": -1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 58.6,
+    "zscore": -11.0,
+    "flow": 13.0,
+    "efficiency": -45.7
+   }
+  },
+  {
+   "sym": "AVAXUSDT",
+   "price": 5.623,
+   "alpha": -7.2,
+   "regime": "MEANREV",
+   "hurst": 0.441,
+   "z": 1.63,
+   "buyr": 0.4897,
+   "atr_pct": 0.432,
+   "chg24": -1.63,
+   "qv": 5258994.56332,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 67.7,
+    "zscore": -65.2,
+    "flow": -4.3,
+    "efficiency": 27.7
+   }
+  },
+  {
+   "sym": "NEARUSDT",
+   "price": 2.203,
+   "alpha": 7.0,
+   "regime": "NOISE",
+   "hurst": 0.464,
+   "z": 1.76,
+   "buyr": 0.5155,
+   "atr_pct": 0.846,
+   "chg24": -0.14,
+   "qv": 29073697.1909,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "macd": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 49.6,
+    "zscore": -70.4,
+    "flow": 6.5,
+    "efficiency": 38.5
+   }
+  },
+  {
+   "sym": "ZECUSDT",
+   "price": 816.1,
+   "alpha": -6.9,
+   "regime": "MEANREV",
+   "hurst": 0.431,
+   "z": 1.11,
+   "buyr": 0.5168,
+   "atr_pct": 0.828,
+   "chg24": 2.55,
+   "qv": 96967078.6691,
+   "agree": 1,
+   "dir": "long",
+   "votes": {
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 16.2,
+    "zscore": -44.4,
+    "flow": 7.1,
+    "efficiency": 15.6
+   }
+  },
+  {
+   "sym": "CRCLBUSDT",
+   "price": 46.56,
+   "alpha": -6.3,
+   "regime": "MEANREV",
+   "hurst": 0.46,
+   "z": 1.61,
+   "buyr": 0.5035,
+   "atr_pct": 0.371,
    "chg24": -2.57,
-   "qv": 998136609.2622623,
+   "qv": 5065363.3328,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 62.3,
+    "zscore": -64.4,
+    "flow": 1.5,
+    "efficiency": 25.7
+   }
+  },
+  {
+   "sym": "DOGEUSDT",
+   "price": 0.04739,
+   "alpha": -6.0,
+   "regime": "MEANREV",
+   "hurst": 0.436,
+   "z": 1.42,
+   "buyr": 0.5039,
+   "atr_pct": 0.493,
+   "chg24": -1.92,
+   "qv": 19795529.32039,
+   "agree": 0,
+   "dir": null,
+   "votes": {},
+   "parts": {
+    "kalman": 45.1,
+    "zscore": -56.9,
+    "flow": 1.6,
+    "efficiency": 31.7
+   }
+  },
+  {
+   "sym": "BNBUSDT",
+   "price": 463.1,
+   "alpha": 5.8,
+   "regime": "MEANREV",
+   "hurst": 0.451,
+   "z": 1.78,
+   "buyr": 0.5601,
+   "atr_pct": 0.322,
+   "chg24": -0.6,
+   "qv": 29998124.5017,
+   "agree": 3,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "flow": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 99.4,
+    "zscore": -71.3,
+    "flow": 25.2,
+    "efficiency": 37.6
+   }
+  },
+  {
+   "sym": "CATIUSDT",
+   "price": 0.04712,
+   "alpha": 4.3,
+   "regime": "NOISE",
+   "hurst": 0.499,
+   "z": 0.41,
+   "buyr": 0.5235,
+   "atr_pct": 1.357,
+   "chg24": 4.83,
+   "qv": 5830359.465078,
    "agree": 2,
    "dir": "long",
    "votes": {
@@ -4774,99 +4927,148 @@
     "vwap": -1
    },
    "parts": {
-    "kalman": 37.8,
-    "zscore": -44.0,
-    "flow": -0.9,
-    "efficiency": 6.8
+    "kalman": 7.1,
+    "zscore": -16.5,
+    "flow": 9.9,
+    "efficiency": 16.2
    }
   },
   {
-   "sym": "MSTRBUSDT",
-   "price": 63.19,
-   "alpha": 1.3,
-   "regime": "NOISE",
-   "hurst": 0.479,
-   "z": 0.13,
-   "buyr": 0.4658,
-   "atr_pct": 0.979,
-   "chg24": -5.23,
-   "qv": 6130543.203,
-   "agree": 1,
-   "dir": "short",
-   "votes": {
-    "vwap": -1
-   },
-   "parts": {
-    "kalman": 33.7,
-    "zscore": -5.4,
-    "flow": -14.4,
-    "efficiency": -1.9
-   }
-  },
-  {
-   "sym": "SOXLBUSDT",
-   "price": 37.71,
-   "alpha": -0.6,
-   "regime": "TREND",
-   "hurst": 0.547,
-   "z": 1.18,
-   "buyr": 0.4681,
-   "atr_pct": 1.521,
-   "chg24": -1.49,
-   "qv": 42401906.81639,
+   "sym": "ADAUSDT",
+   "price": 0.1235,
+   "alpha": -3.4,
+   "regime": "MEANREV",
+   "hurst": 0.434,
+   "z": 1.91,
+   "buyr": 0.5399,
+   "atr_pct": 0.509,
+   "chg24": -0.56,
+   "qv": 10278943.45744,
    "agree": 3,
    "dir": "long",
    "votes": {
-    "ema": 1,
+    "kalman": 1,
     "macd": 1,
     "vwap": 1
    },
    "parts": {
-    "kalman": 0.1,
-    "zscore": -47.3,
-    "flow": -13.4,
-    "efficiency": 32.1
+    "kalman": 66.7,
+    "zscore": -76.5,
+    "flow": 16.8,
+    "efficiency": 36.7
+   }
+  },
+  {
+   "sym": "ENAUSDT",
+   "price": 0.1242,
+   "alpha": -3.3,
+   "regime": "MEANREV",
+   "hurst": 0.402,
+   "z": 2.32,
+   "buyr": 0.5476,
+   "atr_pct": 0.788,
+   "chg24": -1.74,
+   "qv": 21447495.197588,
+   "agree": 3,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "zrev": -1,
+    "macd": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 97.0,
+    "zscore": -92.8,
+    "flow": 20.0,
+    "efficiency": 30.6
+   }
+  },
+  {
+   "sym": "LINKUSDT",
+   "price": 7.559,
+   "alpha": -3.2,
+   "regime": "MEANREV",
+   "hurst": 0.459,
+   "z": 1.73,
+   "buyr": 0.5157,
+   "atr_pct": 0.526,
+   "chg24": -2.05,
+   "qv": 7341785.13477,
+   "agree": 2,
+   "dir": "long",
+   "votes": {
+    "kalman": 1,
+    "vwap": 1
+   },
+   "parts": {
+    "kalman": 72.7,
+    "zscore": -69.4,
+    "flow": 6.6,
+    "efficiency": 38.4
    }
   },
   {
    "sym": "TAOUSDT",
-   "price": 175.3,
-   "alpha": 0.1,
-   "regime": "NOISE",
-   "hurst": 0.504,
-   "z": -1.25,
-   "buyr": 0.4856,
-   "atr_pct": 0.693,
-   "chg24": -5.29,
-   "qv": 11156709.38819,
-   "agree": 3,
-   "dir": "short",
+   "price": 176.6,
+   "alpha": -1.4,
+   "regime": "MEANREV",
+   "hurst": 0.444,
+   "z": 0.78,
+   "buyr": 0.5583,
+   "atr_pct": 0.631,
+   "chg24": -2.75,
+   "qv": 11106648.64429,
+   "agree": 1,
+   "dir": "long",
    "votes": {
-    "ema": -1,
-    "macd": -1,
+    "flow": 1
+   },
+   "parts": {
+    "kalman": -7.3,
+    "zscore": -31.2,
+    "flow": 24.5,
+    "efficiency": 14.8
+   }
+  },
+  {
+   "sym": "LTCUSDT",
+   "price": 39.79,
+   "alpha": -0.2,
+   "regime": "NOISE",
+   "hurst": 0.531,
+   "z": 1.02,
+   "buyr": 0.4705,
+   "atr_pct": 0.501,
+   "chg24": -4.81,
+   "qv": 14732309.73331,
+   "agree": 0,
+   "dir": null,
+   "votes": {
+    "ema": 1,
     "vwap": -1
    },
    "parts": {
-    "kalman": -19.6,
-    "zscore": 50.0,
-    "flow": -6.0,
-    "efficiency": -10.3
+    "kalman": 33.4,
+    "zscore": -40.6,
+    "flow": -12.4,
+    "efficiency": 19.5
    }
   }
  ],
- "equity_now": 1049.82,
+ "equity_now": 1057.54,
  "stats": {
   "trades": 59,
   "wins": 28,
   "pnl": 46.02,
   "open": 3,
-  "unrealised": 3.79
+  "unrealised": 11.51
  },
  "universe": {
-  "listed": 38,
-  "scanned": 36
+  "listed": 43,
+  "scanned": 38
  },
- "updated": "2026-12-28T17:27:36.134860+00:00",
+ "updated": "2026-12-29T01:12:09.367205+00:00",
  "config": {
   "signal_mode": "consensus",
   "quorum": 5,
